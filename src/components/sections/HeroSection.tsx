@@ -3,13 +3,20 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { siteConfig } from "@/content/site";
-import { getGsap, prefersReducedMotion } from "@/lib/animations/gsap";
+import {
+  EASE,
+  TIMING,
+  getGsap,
+  prefersReducedMotion,
+} from "@/lib/animations/gsap";
 import { SignalDot } from "@/components/ui/SignalDot";
 import { PixelBuilderSprite } from "@/components/ui/PixelBuilderSprite";
+import { Magnetic } from "@/components/ui/Magnetic";
 
 export function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const [parallax, setParallax] = useState({ x: 0, y: 0 });
+  const [buildHovered, setBuildHovered] = useState(false);
 
   useEffect(() => {
     if (prefersReducedMotion() || !sectionRef.current) {
@@ -21,9 +28,9 @@ export function HeroSection() {
       gsap.from("[data-hero-reveal]", {
         y: 20,
         opacity: 0.15,
-        duration: 0.75,
+        duration: TIMING.scene,
         stagger: 0.08,
-        ease: "power3.out",
+        ease: EASE.out,
         clearProps: "transform,opacity",
       });
 
@@ -32,12 +39,34 @@ export function HeroSection() {
         { scaleX: 0 },
         {
           scaleX: 1,
-          duration: 0.75,
-          delay: 0.35,
-          ease: "power2.inOut",
+          duration: TIMING.scene,
+          delay: 0.3,
+          ease: EASE.inOut,
           transformOrigin: "left center",
         }
       );
+
+      gsap.fromTo(
+        "[data-hero-underline]",
+        { strokeDashoffset: 140 },
+        {
+          strokeDashoffset: 0,
+          duration: TIMING.scene,
+          delay: 0.45,
+          ease: EASE.out,
+        }
+      );
+
+      gsap.to("[data-hero-watermark]", {
+        yPercent: 18,
+        ease: "none",
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top top",
+          end: "bottom top",
+          scrub: true,
+        },
+      });
     }, sectionRef);
 
     return () => ctx.revert();
@@ -48,7 +77,7 @@ export function HeroSection() {
     const rect = e.currentTarget.getBoundingClientRect();
     const nx = (e.clientX - rect.left) / rect.width - 0.5;
     const ny = (e.clientY - rect.top) / rect.height - 0.5;
-    setParallax({ x: nx * 16, y: ny * 12 });
+    setParallax({ x: nx * 14, y: ny * 10 });
   };
 
   return (
@@ -59,17 +88,17 @@ export function HeroSection() {
       aria-labelledby="hero-heading"
       className="relative min-h-[100svh] overflow-hidden bg-paper pt-[var(--nav-height)] text-ink"
     >
-      {/* Subtle tactile paper grain */}
       <div
         aria-hidden="true"
         className="paper-grain pointer-events-none absolute inset-0"
       />
 
-      {/* Giant faint background "?" watermark */}
+      {/* Giant faint background "?" watermark with subtle scroll drift */}
       <div
+        data-hero-watermark
         aria-hidden="true"
         style={{
-          transform: `translate3d(${parallax.x * -0.6}px, ${parallax.y * -0.6}px, 0)`,
+          transform: `translate3d(${parallax.x * -0.5}px, ${parallax.y * -0.5}px, 0)`,
         }}
         className="pointer-events-none absolute -right-8 top-12 select-none font-serif text-[26rem] italic leading-none text-ink/[0.035] transition-transform duration-300 ease-out sm:right-8 sm:text-[36rem]"
       >
@@ -77,7 +106,7 @@ export function HeroSection() {
       </div>
 
       <div className="relative mx-auto flex min-h-[calc(100svh-var(--nav-height))] max-w-[var(--container-max)] flex-col justify-between px-5 pb-12 pt-6 sm:px-8 sm:pb-16 sm:pt-10 lg:px-12">
-        {/* Top Minimal Identity Line (unboxed) */}
+        {/* Top Minimal Identity Line */}
         <div
           data-hero-reveal
           className="flex flex-wrap items-center justify-between gap-3"
@@ -93,9 +122,8 @@ export function HeroSection() {
           </p>
         </div>
 
-        {/* Center Full-Bleed Overlapping Typographic & Illustrated Scene */}
+        {/* Center Full-Bleed Kinetic Typography & Illustrated Scene */}
         <div className="relative my-auto py-10 lg:py-12">
-          {/* Floating handwritten annotation + arrow */}
           <div
             data-hero-reveal
             className="mb-3 flex items-center gap-3 sm:ml-2"
@@ -136,8 +164,27 @@ export function HeroSection() {
 
             <span className="mt-2 block">
               I{" "}
-              <span className="relative inline-block bg-pale-yellow px-2.5 font-serif text-[1.08em] font-normal italic text-ink">
+              <span
+                tabIndex={0}
+                onMouseEnter={() => setBuildHovered(true)}
+                onMouseLeave={() => setBuildHovered(false)}
+                onFocus={() => setBuildHovered(true)}
+                onBlur={() => setBuildHovered(false)}
+                className={`relative inline-block cursor-pointer bg-pale-yellow px-2.5 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-signal ${
+                  buildHovered
+                    ? "font-hand text-[1.14em] font-semibold text-signal"
+                    : "font-serif text-[1.08em] font-normal italic text-ink"
+                }`}
+              >
                 BUILD
+                {buildHovered && (
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -top-7 left-0 whitespace-nowrap font-hand text-lg font-medium text-signal sm:text-xl"
+                  >
+                    make → break → learn
+                  </span>
+                )}
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 120 14"
@@ -145,10 +192,13 @@ export function HeroSection() {
                   className="absolute -bottom-2 left-0 w-full text-signal"
                 >
                   <path
+                    data-hero-underline
                     d="M2 9C32 3 82 3 118 10"
                     stroke="currentColor"
                     strokeWidth="2.5"
                     strokeLinecap="round"
+                    strokeDasharray="140"
+                    strokeDashoffset="0"
                   />
                 </svg>
               </span>{" "}
@@ -156,12 +206,11 @@ export function HeroSection() {
             </span>
           </h1>
 
-          {/* Floating Pixel Builder & Sketch Glyphs integrated into the scene */}
+          {/* Supporting Statement, Magnetic CTAs & Floating Pixel Builder */}
           <div
             data-hero-reveal
             className="relative mt-10 flex flex-col gap-10 lg:mt-4 lg:flex-row lg:items-end lg:justify-between"
           >
-            {/* Supporting Statement + CTAs */}
             <div className="max-w-xl space-y-6 lg:pb-4">
               <p className="text-lg leading-[1.55] text-ink-soft sm:text-xl">
                 I build practical AI-powered systems — exploring ideas, solving
@@ -169,32 +218,41 @@ export function HeroSection() {
               </p>
 
               <div className="flex flex-wrap items-center gap-6">
-                <a
-                  href="#work"
-                  className="inline-flex min-h-[46px] items-center gap-2 bg-ink px-6 py-2.5 font-mono text-xs font-medium tracking-[0.1em] uppercase text-paper transition-colors hover:bg-signal"
-                >
-                  <span>Explore Work</span>
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                </a>
+                <Magnetic>
+                  <a
+                    href="#work"
+                    data-cursor="EXPLORE"
+                    className="group inline-flex min-h-[46px] items-center gap-2 bg-ink px-6 py-2.5 font-mono text-xs font-medium tracking-[0.1em] uppercase text-paper transition-transform duration-200 active:scale-[0.98] hover:bg-signal"
+                  >
+                    <span>Explore Work</span>
+                    <ArrowUpRight
+                      className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      aria-hidden="true"
+                    />
+                  </a>
+                </Magnetic>
 
-                <a
-                  href="#about"
-                  className="inline-flex min-h-[44px] items-center gap-2 font-mono text-xs tracking-[0.1em] uppercase text-ink underline decoration-ink/35 underline-offset-4 transition-colors hover:text-signal hover:decoration-signal"
-                >
-                  <span>About Me</span>
-                  <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
+                <Magnetic>
+                  <a
+                    href="#about"
+                    className="group inline-flex min-h-[44px] items-center gap-2 font-mono text-xs tracking-[0.1em] uppercase text-ink underline decoration-ink/35 underline-offset-4 transition-colors hover:text-signal hover:decoration-signal"
+                  >
+                    <span>About Me</span>
+                    <ArrowDown
+                      className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-y-0.5"
+                      aria-hidden="true"
+                    />
+                  </a>
+                </Magnetic>
               </div>
             </div>
 
-            {/* Unboxed Pixel Builder floating directly on Paper */}
             <div
               style={{
-                transform: `translate3d(${parallax.x * 0.5}px, ${parallax.y * 0.5}px, 0)`,
+                transform: `translate3d(${parallax.x * 0.45}px, ${parallax.y * 0.45}px, 0)`,
               }}
               className="relative w-full max-w-[300px] self-end transition-transform duration-200 ease-out sm:max-w-[340px] lg:-mt-8"
             >
-              {/* Floating "?" -> spark annotation */}
               <div
                 aria-hidden="true"
                 className="mb-1 flex items-center justify-between px-2 font-mono text-xs text-signal"

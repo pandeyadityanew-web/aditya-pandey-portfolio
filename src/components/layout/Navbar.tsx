@@ -6,6 +6,7 @@ import { siteConfig } from "@/content/site";
 import { cn } from "@/lib/utils/cn";
 import { MumbaiClock } from "@/components/ui/MumbaiClock";
 import { SignalDot } from "@/components/ui/SignalDot";
+import { Magnetic } from "@/components/ui/Magnetic";
 
 export function Navbar() {
   const [hidden, setHidden] = useState(false);
@@ -110,13 +111,15 @@ export function Navbar() {
         {/* Right Telemetry + Editorial Link */}
         <div className="hidden items-center gap-5 lg:flex">
           <MumbaiClock />
-          <a
-            href="#contact"
-            className="inline-flex min-h-[40px] items-center gap-1 font-mono text-xs font-medium tracking-[0.08em] uppercase text-ink underline decoration-signal decoration-2 underline-offset-4 transition-colors hover:text-signal"
-          >
-            <span>Say hello</span>
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </a>
+          <Magnetic>
+            <a
+              href="#contact"
+              className="inline-flex min-h-[40px] items-center gap-1 font-mono text-xs font-medium tracking-[0.08em] uppercase text-ink underline decoration-signal decoration-2 underline-offset-4 transition-colors hover:text-signal"
+            >
+              <span>Say hello</span>
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+          </Magnetic>
         </div>
 
         {/* Mobile Compact Trigger */}

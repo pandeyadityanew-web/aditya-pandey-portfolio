@@ -12,19 +12,14 @@ export type BuilderPose =
   | "improving"
   | "notebook";
 
-/**
- * Shared 16x16 character head/torso core + pose-specific prop/expression
- * so the exact same pixel builder character evolves across the website.
- *
- * Legend:
- *  . = transparent
- *  K = #171713 (Ink)
- *  P = #F7F5EF (Paper)
- *  Y = #F0E8C9 (Pale Yellow)
- *  G = #B8C6A5 (Soft Green)
- *  O = #FF4B1F (Signal Orange)
- *  D = #2B2B25 (Dark Graphite)
- */
+const INTERACTIVE_STATES = [
+  { label: "Idle", note: "sketching ideas..." },
+  { label: "Thinking", note: "still figuring it out" },
+  { label: "Building", note: "shipping code" },
+  { label: "Testing", note: "checking edge cases" },
+  { label: "Focused", note: "locked in" },
+] as const;
+
 const WORKSTATION_SPRITE: string[] = [
   "................................",
   "......Y.........................",
@@ -183,8 +178,12 @@ export function PixelBuilderSprite({
   interactive = true,
   className,
 }: PixelBuilderSpriteProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [resolved, setResolved] = useState(!interactive);
+  const [stateIdx, setStateIdx] = useState(0);
+  const [clickCount, setClickCount] = useState(0);
+  const [inView, setInView] = useState(true);
   const [pointerPos, setPointerPos] = useState<{ x: number; y: number } | null>(
     null
   );
@@ -197,6 +196,18 @@ export function PixelBuilderSprite({
   const rows = pose === "workstation" ? 24 : 16;
   const logicalW = pose === "workstation" ? 320 : 160;
   const logicalH = pose === "workstation" ? 240 : 160;
+
+  // Pause animation work when off-screen
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { threshold: 0.05 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   const drawFrame = useCallback(
     (progress: number, cursor: { x: number; y: number } | null) => {
@@ -243,17 +254,23 @@ export function PixelBuilderSprite({
         }
       }
 
+      // Cursor-proximity pixel illumination & surrounding pixel particles
       if (cursor) {
         const snapX = Math.floor(cursor.x / cellW) * cellW;
         const snapY = Math.floor(cursor.y / cellH) * cellH;
         ctx.fillStyle = "#FF4B1F";
         ctx.fillRect(snapX, snapY, cellW, cellH);
+
+        ctx.fillStyle = "rgba(255, 75, 31, 0.45)";
+        ctx.fillRect(snapX - cellW * 2, snapY - cellH, cellW * 0.7, cellH * 0.7);
+        ctx.fillRect(snapX + cellW * 2, snapY + cellH, cellW * 0.7, cellH * 0.7);
       }
     },
     [sprite, cols, rows]
   );
 
   useEffect(() => {
+    if (!inView) return;
     const reduced = prefersReducedMotion();
     if (reduced || !interactive) {
       resolutionRef.current = 1;
@@ -265,7 +282,7 @@ export function PixelBuilderSprite({
 
     const step = () => {
       const current = resolutionRef.current;
-      const next = current + (target - current) * 0.18;
+      const next = current + (target - current) * 0.16;
       resolutionRef.current = Math.abs(target - next) < 0.01 ? target : next;
       drawFrame(resolutionRef.current, pointerPos);
 
@@ -280,7 +297,7 @@ export function PixelBuilderSprite({
         window.cancelAnimationFrame(animRef.current);
       }
     };
-  }, [resolved, pointerPos, drawFrame, interactive]);
+  }, [resolved, pointerPos, drawFrame, interactive, inView]);
 
   useEffect(() => {
     drawFrame(prefersReducedMotion() || !interactive ? 1 : 0.18, null);
@@ -288,7 +305,7 @@ export function PixelBuilderSprite({
 
   if (!interactive) {
     return (
-      <div className={className}>
+      <div ref={containerRef} className={className}>
         <canvas
           ref={canvasRef}
           width={logicalW}
@@ -300,11 +317,20 @@ export function PixelBuilderSprite({
     );
   }
 
+  const activeState = INTERACTIVE_STATES[stateIdx];
+  const easterEggUnlocked = clickCount >= 3;
+
+  const handleInteract = () => {
+    setResolved((prev) => !prev);
+    setStateIdx((prev) => (prev + 1) % INTERACTIVE_STATES.length);
+    setClickCount((prev) => prev + 1);
+  };
+
   return (
-    <div className={className}>
+    <div ref={containerRef} className={className} data-cursor="BUILD">
       <button
         type="button"
-        onClick={() => setResolved((prev) => !prev)}
+        onClick={handleInteract}
         onMouseEnter={() => setResolved(true)}
         onMouseLeave={() => {
           setResolved(false);
@@ -319,7 +345,7 @@ export function PixelBuilderSprite({
             y: (e.clientY - rect.top) * scaleY,
           });
         }}
-        aria-label={`Interactive pixel-art builder character (${pose}) — hover or tap to toggle pixel resolution`}
+        aria-label={`Interactive pixel-art builder (${activeState.label}) — click or tap to cycle state and resolution`}
         className="group relative block w-full cursor-crosshair bg-transparent p-0 text-left focus-visible:outline-2 focus-visible:outline-signal"
       >
         <canvas
@@ -328,12 +354,26 @@ export function PixelBuilderSprite({
           height={logicalH}
           className="block h-auto w-full"
         />
-        <span className="mt-1 inline-flex items-center gap-2 font-hand text-lg text-ink/70 transition-colors group-hover:text-signal">
-          <span>
-            {resolved ? "crisp 1:1 — tap to dither" : "hover or tap to focus →"}
+
+        <div className="mt-1 flex items-center justify-between gap-2">
+          <span className="font-hand text-lg text-ink/75 transition-colors group-hover:text-signal">
+            {activeState.note}
           </span>
-        </span>
+          <span className="font-mono text-[10px] tracking-[0.1em] uppercase text-muted">
+            [{activeState.label}]
+          </span>
+        </div>
       </button>
+
+      {/* Subtle 3-click Easter Egg */}
+      {easterEggUnlocked && (
+        <p
+          aria-live="polite"
+          className="mt-2 inline-block bg-pale-yellow px-2.5 py-1 font-hand text-lg text-ink"
+        >
+          ✦ &ldquo;Still figuring it out. Still building.&rdquo;
+        </p>
+      )}
     </div>
   );
 }

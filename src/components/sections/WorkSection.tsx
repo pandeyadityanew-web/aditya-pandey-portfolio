@@ -5,6 +5,7 @@ import { ArrowUpRight, FolderGit2 } from "lucide-react";
 import { projects, type ProjectChapter } from "@/content/projects";
 import { getGsap, prefersReducedMotion } from "@/lib/animations/gsap";
 import { SignalDot } from "@/components/ui/SignalDot";
+import { Magnetic } from "@/components/ui/Magnetic";
 import { SahayIdVisual } from "@/components/projects/SahayIdVisual";
 import { StadiumMindVisual } from "@/components/projects/StadiumMindVisual";
 import { CarbonWiseVisual } from "@/components/projects/CarbonWiseVisual";
@@ -18,35 +19,44 @@ function ProjectActionLinks({
 }) {
   return (
     <div className="flex flex-wrap items-center gap-4 pt-2">
-      <a
-        href={project.githubUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={`inline-flex min-h-[44px] items-center gap-2 px-5 py-2 font-mono text-xs font-medium tracking-[0.08em] uppercase transition-colors ${
-          dark
-            ? "bg-paper text-ink hover:bg-signal hover:text-paper"
-            : "bg-ink text-paper hover:bg-signal"
-        }`}
-      >
-        <FolderGit2 className="h-3.5 w-3.5" aria-hidden="true" />
-        <span>GitHub Repository</span>
-        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-      </a>
-
-      {project.liveUrl && (
+      <Magnetic>
         <a
-          href={project.liveUrl}
+          href={project.githubUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className={`inline-flex min-h-[44px] items-center gap-2 font-mono text-xs tracking-[0.08em] uppercase underline underline-offset-4 ${
+          data-cursor="OPEN"
+          className={`group inline-flex min-h-[44px] items-center gap-2 px-5 py-2 font-mono text-xs font-medium tracking-[0.08em] uppercase transition-colors active:scale-[0.98] ${
             dark
-              ? "text-pale-yellow hover:text-signal"
-              : "text-ink hover:text-signal"
+              ? "bg-paper text-ink hover:bg-signal hover:text-paper"
+              : "bg-ink text-paper hover:bg-signal"
           }`}
         >
-          <span>Live Demo</span>
-          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+          <FolderGit2 className="h-3.5 w-3.5" aria-hidden="true" />
+          <span>GitHub Repository</span>
+          <ArrowUpRight
+            className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            aria-hidden="true"
+          />
         </a>
+      </Magnetic>
+
+      {project.liveUrl && (
+        <Magnetic>
+          <a
+            href={project.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-cursor="EXPLORE"
+            className={`inline-flex min-h-[44px] items-center gap-2 font-mono text-xs tracking-[0.08em] uppercase underline underline-offset-4 ${
+              dark
+                ? "text-pale-yellow hover:text-signal"
+                : "text-ink hover:text-signal"
+            }`}
+          >
+            <span>Live Demo</span>
+            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </a>
+        </Magnetic>
       )}
     </div>
   );

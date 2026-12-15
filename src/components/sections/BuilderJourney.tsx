@@ -1,7 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { getGsap, prefersReducedMotion } from "@/lib/animations/gsap";
+import {
+  EASE,
+  TIMING,
+  getGsap,
+  prefersReducedMotion,
+} from "@/lib/animations/gsap";
 import { SignalDot } from "@/components/ui/SignalDot";
 import {
   PixelBuilderSprite,
@@ -73,6 +78,7 @@ const STAGES: JourneyStage[] = [
 
 export function BuilderJourney() {
   const sectionRef = useRef<HTMLElement>(null);
+  const readoutRef = useRef<HTMLDivElement>(null);
   const [activeIdx, setActiveIdx] = useState(2); // Default: 03 BUILD
 
   useEffect(() => {
@@ -87,8 +93,8 @@ export function BuilderJourney() {
         { strokeDashoffset: 1200 },
         {
           strokeDashoffset: 0,
-          duration: 1.4,
-          ease: "power2.out",
+          duration: 1.2,
+          ease: EASE.out,
           scrollTrigger: {
             trigger: sectionRef.current,
             start: "top 75%",
@@ -100,6 +106,24 @@ export function BuilderJourney() {
 
     return () => ctx.revert();
   }, []);
+
+  const handleSelectStage = (idx: number) => {
+    setActiveIdx(idx);
+    if (!prefersReducedMotion() && readoutRef.current) {
+      const { gsap } = getGsap();
+      gsap.fromTo(
+        readoutRef.current,
+        { y: 10, opacity: 0.35 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: TIMING.ui,
+          ease: EASE.smooth,
+          clearProps: "transform,opacity",
+        }
+      );
+    }
+  };
 
   const activeStage = STAGES[activeIdx];
 
@@ -178,7 +202,7 @@ export function BuilderJourney() {
                   key={stage.num}
                   type="button"
                   aria-pressed={isActive}
-                  onClick={() => setActiveIdx(idx)}
+                  onClick={() => handleSelectStage(idx)}
                   className={`group relative flex flex-col items-start text-left transition-transform duration-300 focus-visible:outline-2 focus-visible:outline-signal lg:items-center lg:text-center ${stage.yOffset}`}
                 >
                   {/* Node Marker on the Path */}
@@ -223,10 +247,22 @@ export function BuilderJourney() {
           </div>
         </div>
 
+        {/* Travelling Character Indicator Track (Desktop) */}
+        <div
+          aria-hidden="true"
+          className="relative mt-10 hidden h-2 w-full bg-paper/10 lg:block"
+        >
+          <div
+            className="absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-signal transition-all duration-500 ease-out"
+            style={{ left: `${activeStage.xPercent}%` }}
+          />
+        </div>
+
         {/* Open Negative-Space Editorial Readout with Evolving Character */}
         <div
+          ref={readoutRef}
           aria-live="polite"
-          className="mt-14 grid grid-cols-1 gap-6 border-t border-paper/15 pt-8 lg:mt-20 lg:grid-cols-12 lg:items-center"
+          className="mt-10 grid grid-cols-1 gap-6 border-t border-paper/15 pt-8 lg:mt-8 lg:grid-cols-12 lg:items-center"
         >
           <div className="flex items-center gap-5 lg:col-span-5">
             <PixelBuilderSprite

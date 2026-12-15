@@ -1,0 +1,19 @@
+:root {
+  /* Core Control Room Palette */
+  --color-ink: #0E0F0C;
+  --color-bone: #ECE8DC;
+  --color-signal: #FF4B1F;
+  --color-graphite: #2A2B27;
+  --color-fog: #8C8A80;
+
+  /* Derived Surface & Hairline Tokens */
+  --color-ink-elevated: #161713;
+  --color-bone-muted: #E2DDD0;
+  --color-rule-dark: rgba(236, 232, 220, 0.14);
+  --color-rule-light: rgba(14, 15, 12, 0.14);
+  --color-signal-glow: rgba(255, 75, 31, 0.22);
+
+  /* Layout & Spacing */
+  --nav-height: 4.25rem;
+  --container-max: 84rem;
+}

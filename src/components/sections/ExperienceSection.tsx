@@ -39,80 +39,75 @@ export function ExperienceSection() {
       id="experience"
       ref={sectionRef}
       aria-labelledby="experience-heading"
-      className="bg-bone py-20 text-ink sm:py-28 lg:py-32"
+      className="bg-paper py-20 text-ink sm:py-28 lg:py-32"
     >
       <div className="mx-auto max-w-[var(--container-max)] px-5 sm:px-8 lg:px-12">
-        {/* Section Header */}
-        <div className="mb-14 flex flex-col gap-4 border-b border-ink/15 pb-6 sm:flex-row sm:items-end sm:justify-between">
+        <div className="mb-14 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <div className="mb-3 inline-flex items-center gap-2.5 font-mono text-xs tracking-[0.16em] uppercase text-graphite">
+            <p className="mb-2 inline-flex items-center gap-2 font-mono text-xs tracking-[0.16em] uppercase text-ink">
               <SignalDot size="sm" />
               <span>03 // EXPERIENCE &amp; LEADERSHIP</span>
-            </div>
+            </p>
             <h2
               id="experience-heading"
-              className="font-sans text-3xl font-semibold tracking-[-0.03em] text-ink sm:text-5xl"
+              className="font-sans text-4xl font-bold tracking-[-0.04em] text-ink sm:text-5xl"
             >
-              Operational{" "}
+              Where I&apos;ve{" "}
               <span className="font-serif text-[1.08em] font-normal italic">
-                ledger.
+                contributed.
               </span>
             </h2>
           </div>
-          <p className="max-w-sm font-mono text-xs leading-relaxed tracking-[0.06em] uppercase text-ink/60">
-            Applied AI/ML internship work alongside student-chapter and
-            community leadership.
+          <p className="font-hand text-2xl text-signal">
+            applied AI/ML + student chapters
           </p>
         </div>
 
-        {/* Editorial Ledger */}
-        <div className="divide-y divide-ink/15 border-b border-ink/15">
+        {/* Unboxed Visual Timeline */}
+        <div className="relative space-y-12 pl-7 before:absolute before:bottom-3 before:left-2 before:top-3 before:w-px before:border-l before:border-dashed before:border-ink/30 sm:pl-10">
           {experienceEntries.map((entry, idx) => (
             <article
               key={entry.id}
               data-exp-row
-              className="grid grid-cols-1 gap-6 py-8 lg:grid-cols-12 lg:gap-8 lg:py-10"
+              className="relative grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-8"
             >
-              {/* Date & Classification */}
-              <div className="flex items-start justify-between gap-4 lg:col-span-4 lg:flex-col lg:justify-start">
-                <div className="inline-flex items-center gap-2.5 font-mono text-xs tracking-[0.1em] uppercase text-ink">
-                  <SignalDot
-                    live={entry.period.includes("Present")}
-                    size="xs"
-                  />
-                  <span>{entry.period}</span>
-                </div>
-                <span className="font-mono text-[10px] tracking-[0.14em] uppercase text-ink/55">
+              <span
+                aria-hidden="true"
+                className={`absolute -left-7 top-1.5 h-4 w-4 rounded-full border-2 border-paper sm:-left-10 ${
+                  entry.period.includes("Present") ? "bg-signal" : "bg-ink"
+                }`}
+              />
+
+              <div className="lg:col-span-4">
+                <span className="font-mono text-[11px] tracking-[0.14em] uppercase text-muted">
                   0{idx + 1} {"//"}{" "}
                   {entry.type === "industry" ? "INDUSTRY" : "LEADERSHIP"}
                 </span>
+                <p className="mt-1 font-hand text-2xl text-signal">
+                  {entry.period}
+                </p>
               </div>
 
-              {/* Organization & Role */}
               <div className="lg:col-span-4">
-                <h3 className="text-xl font-semibold tracking-[-0.02em] text-ink sm:text-2xl">
+                <h3 className="text-2xl font-bold tracking-[-0.02em] text-ink">
                   {entry.organization}
                 </h3>
-                <p className="mt-1 font-mono text-xs tracking-[0.08em] uppercase text-graphite">
+                <p className="mt-1 font-mono text-xs tracking-[0.08em] uppercase text-ink-soft">
                   {entry.role}
                 </p>
               </div>
 
-              {/* Concise Summary & Highlights */}
-              <div className="space-y-3 lg:col-span-4">
-                <p className="text-sm leading-relaxed text-graphite">
+              <div className="space-y-2 lg:col-span-4">
+                <p className="text-sm leading-relaxed text-ink-soft">
                   {entry.summary}
                 </p>
-                <ul className="space-y-1.5">
+                <ul className="space-y-1">
                   {entry.highlights.map((item) => (
                     <li
                       key={item}
-                      className="flex items-start gap-2 font-mono text-[11px] leading-relaxed text-ink/80"
+                      className="font-mono text-[11px] leading-relaxed text-ink/80"
                     >
-                      <span className="text-signal" aria-hidden="true">
-                        —
-                      </span>
-                      <span>{item}</span>
+                      — {item}
                     </li>
                   ))}
                 </ul>

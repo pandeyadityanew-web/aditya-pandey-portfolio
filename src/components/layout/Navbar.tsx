@@ -63,12 +63,12 @@ export function Navbar() {
         "fixed inset-x-0 top-0 z-50 transition-transform duration-300 ease-out",
         shouldHide ? "-translate-y-full" : "translate-y-0",
         scrolled || mobileOpen
-          ? "border-b border-ink/15 bg-paper/95 backdrop-blur-md"
-          : "border-b border-ink/10 bg-paper/85 backdrop-blur-sm"
+          ? "bg-paper/90 backdrop-blur-md"
+          : "bg-transparent"
       )}
     >
       <div className="mx-auto flex h-[var(--nav-height)] max-w-[var(--container-max)] items-center justify-between px-5 sm:px-8 lg:px-12">
-        {/* Brand Mark */}
+        {/* Minimal Brand Mark */}
         <a
           href="#top"
           className="group inline-flex min-h-[44px] items-center gap-2.5 text-ink transition-colors hover:text-signal"
@@ -77,9 +77,12 @@ export function Navbar() {
           <span className="font-mono text-xs font-semibold tracking-[0.16em] uppercase">
             {siteConfig.shortMark}
           </span>
+          <span className="hidden font-hand text-base text-muted sm:inline">
+            (wip)
+          </span>
         </a>
 
-        {/* Desktop Numbered Navigation */}
+        {/* Minimal Index Navigation */}
         <nav
           aria-label="Primary navigation"
           className="hidden items-center gap-6 lg:flex"
@@ -88,7 +91,7 @@ export function Navbar() {
             <a
               key={item.sectionId}
               href={item.href}
-              className="group inline-flex min-h-[44px] items-center gap-1.5 text-sm font-medium tracking-[-0.01em] text-ink/75 transition-colors hover:text-ink"
+              className="group inline-flex min-h-[44px] items-center gap-1.5 text-sm font-medium tracking-[-0.01em] text-ink/70 transition-colors hover:text-ink"
             >
               <span className="font-mono text-[10px] text-muted transition-colors group-hover:text-signal">
                 0{idx + 1}
@@ -104,21 +107,19 @@ export function Navbar() {
           ))}
         </nav>
 
-        {/* Right Telemetry + Editorial CTA */}
+        {/* Right Telemetry + Editorial Link */}
         <div className="hidden items-center gap-5 lg:flex">
-          <div className="border-l border-ink/15 pl-5">
-            <MumbaiClock />
-          </div>
+          <MumbaiClock />
           <a
             href="#contact"
-            className="inline-flex min-h-[38px] items-center gap-1.5 border border-ink bg-pale-yellow px-4 py-1.5 font-mono text-xs font-medium tracking-[0.06em] text-ink editorial-shadow transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-signal hover:text-paper"
+            className="inline-flex min-h-[40px] items-center gap-1 font-mono text-xs font-medium tracking-[0.08em] uppercase text-ink underline decoration-signal decoration-2 underline-offset-4 transition-colors hover:text-signal"
           >
             <span>Say hello</span>
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
           </a>
         </div>
 
-        {/* Mobile Compact Bar */}
+        {/* Mobile Compact Trigger */}
         <div className="flex items-center gap-3 lg:hidden">
           <MumbaiClock className="hidden sm:inline-flex" />
           <button
@@ -127,7 +128,7 @@ export function Navbar() {
             aria-controls="mobile-nav-drawer"
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center border border-ink bg-paper-warm text-ink transition-colors hover:border-signal hover:text-signal"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center text-ink transition-colors hover:text-signal"
           >
             {mobileOpen ? (
               <X className="h-5 w-5" aria-hidden="true" />
@@ -142,11 +143,11 @@ export function Navbar() {
       {mobileOpen && (
         <div
           id="mobile-nav-drawer"
-          className="border-t border-ink/15 bg-paper px-5 pb-6 pt-4 lg:hidden"
+          className="border-t border-ink/12 bg-paper/98 px-5 pb-6 pt-4 backdrop-blur-md lg:hidden"
         >
           <div className="mb-4 flex items-center justify-between border-b border-ink/10 pb-3 sm:hidden">
             <span className="font-mono text-[11px] tracking-[0.14em] uppercase text-muted">
-              Local Node
+              Mumbai Node
             </span>
             <MumbaiClock />
           </div>
@@ -173,7 +174,7 @@ export function Navbar() {
             <a
               href="#contact"
               onClick={() => setMobileOpen(false)}
-              className="inline-flex min-h-[44px] items-center gap-1.5 border border-ink bg-signal px-4 py-2 font-mono text-xs font-medium tracking-[0.06em] text-paper"
+              className="inline-flex min-h-[44px] items-center gap-1.5 font-mono text-xs font-medium tracking-[0.08em] uppercase text-ink underline decoration-signal decoration-2 underline-offset-4"
             >
               <span>Say hello</span>
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

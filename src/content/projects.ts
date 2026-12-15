@@ -2,6 +2,7 @@ export interface ProjectChapter {
   id: string;
   index: string;
   slug: string;
+  category: string;
   name: string;
   title: string;
   tagline: string;
@@ -20,46 +21,56 @@ export const projects: ProjectChapter[] = [
     id: "sahayid",
     index: "01",
     slug: "sahayid",
+    category: "MEDICAL IDENTITY // ACCESS CONTROL",
     name: "SahayID",
     title: "Privacy-First Medical Identity & Emergency Access System",
     tagline:
       "A QR-based medical identity system that enables authorized healthcare professionals to access patient information through controlled access workflows.",
-    status: "ACTIVE BUILD",
+    status: "CONTROLLED ACCESS ARCHITECTURE",
     problem:
-      "In medical emergencies, responders need critical patient context quickly without exposing raw personal health records on an unencrypted public QR code.",
+      "During medical emergencies, responders need critical patient context rapidly—yet encoding raw health records directly into a static QR code exposes sensitive personal data to anyone with a camera.",
     approach:
-      "The QR code carries a secure routing/token mechanism rather than raw patient medical data, paired with role-based portals, admin verification, and audited emergency break-glass access.",
+      "SahayID stores only a secure routing/token mechanism in the QR code, never raw medical data. Access flows through role-based doctor and patient portals, admin verification, and an audited Emergency Break-Glass workflow using ephemeral access tokens.",
     features: [
-      "QR-based identity routing (secure routing/token mechanism, not raw medical data)",
-      "Emergency Break-Glass access with ephemeral emergency access token",
-      "Role-based doctor and patient portals",
-      "Audit logging and admin verification",
-      "Document storage / Medical Vault (planned)",
+      "Secure QR identity routing (routing/token mechanism only, no raw medical data)",
+      "Emergency Break-Glass access workflow",
+      "Ephemeral emergency access tokens with controlled scope",
+      "Role-based doctor and patient portals with admin verification",
+      "Full access audit logging (Medical Vault / document storage planned)",
     ],
-    stack: ["Python", "Flask", "PostgreSQL", "Supabase", "HTML", "CSS", "JavaScript"],
+    stack: [
+      "Python",
+      "Flask",
+      "PostgreSQL",
+      "Supabase",
+      "HTML",
+      "CSS",
+      "JavaScript",
+    ],
     githubUrl: "https://github.com/pandeyadityanew-web/SahayID",
     liveUrl: null,
-    note: "Document storage / Medical Vault is planned, not yet implemented.",
+    note: "QR contains a secure routing/token mechanism, not raw medical data. Document storage / Medical Vault is planned, not yet implemented.",
   },
   {
     id: "stadiummind",
     index: "02",
     slug: "stadiummind",
+    category: "VENUE OPERATIONS // MULTI-AGENT AI",
     name: "StadiumMind",
     title: "AI-Powered Stadium Operations Platform",
     tagline:
       "An intelligent stadium operations concept that combines multi-agent AI, operational insights, navigation and emergency-response workflows.",
-    status: "CONCEPT & SIMULATION",
+    status: "SIMULATED TELEMETRY & SCENARIOS",
     problem:
-      "Large venue operations require coordinating crowd ingress, accessible routing, and incident response across fragmented operator dashboards.",
+      "Large venue operations require coordinating crowd ingress, accessible fan routing, and emergency dispatch across fragmented operator tools under rapidly changing load.",
     approach:
-      "Combines multi-agent AI orchestration with WebSocket-driven simulated telemetry and scenario simulation to model crowd load, step-free routing, and emergency dispatch workflows.",
+      "Combines multi-agent AI orchestration with WebSocket-driven simulated telemetry and scenario simulation—modeling crowd ingress load, step-free routing, multilingual guidance, and emergency dispatch in one unified console.",
     features: [
-      "Multi-agent AI orchestration",
-      "Fan navigation with step-free routing",
-      "Simulated crowd ingress and load telemetry",
-      "Emergency dispatch workflows and scenario simulation",
-      "Multilingual support",
+      "Multi-agent AI orchestration across operations & routing",
+      "Fan navigation with step-free accessibility routing",
+      "Simulated crowd ingress and gate load telemetry",
+      "Emergency dispatch workflows & scenario simulation",
+      "Multilingual fan and operator support",
     ],
     stack: [
       "Next.js",
@@ -73,27 +84,39 @@ export const projects: ProjectChapter[] = [
     ],
     githubUrl: "https://github.com/pandeyadityanew-web/StadiumMind",
     liveUrl: null,
-    note: "Uses simulated telemetry and demonstration scenarios; not deployed on live stadium infrastructure.",
+    note: "Demonstration scenarios & simulated telemetry only — not deployed on live stadium infrastructure.",
   },
   {
     id: "carbonwise-ai",
     index: "03",
     slug: "carbonwise-ai",
+    category: "ENVIRONMENTAL ANALYTICS // PWA",
     name: "CarbonWise AI",
-    title: "CarbonWise AI",
+    title: "Personal Carbon Footprint Tracker",
     tagline:
-      "A personal carbon footprint tracking application that helps users understand their environmental impact and explore ways to reduce it.",
-    status: "PENDING REPO VERIFICATION",
+      "A lightweight Progressive Web App that helps individuals calculate, simulate, and track their annual carbon footprint across daily habits.",
+    status: "OFFLINE-CAPABLE PWA",
     problem:
-      "Individuals often lack clear, actionable visibility into how everyday choices contribute to their personal carbon footprint.",
+      "Individuals want to reduce their environmental impact, but daily habits across transport, electricity, diet, and shopping are difficult to translate into clear, actionable emissions metrics.",
     approach:
-      "Detailed stack and feature claims will be verified directly against the CarbonWise AI repository in Phase 2.",
+      "Built as a zero-dependency vanilla web PWA with pure-function emission calculators, an SVG category breakdown, an interactive What-If simulator, a rule-based Smart Coach console, and localStorage + Canvas trend tracking.",
     features: [
-      "Personal carbon footprint tracking",
-      "Actionable reduction exploration",
+      "Annual carbon footprint score (t CO₂e/year) across 4 lifestyle categories",
+      "Category breakdown chart & regional/global benchmarking",
+      "Interactive What-If simulator for projected emissions & resource savings",
+      "Rule-based Smart Coach recommendations & 30-day habit challenge",
+      "Offline-capable PWA with localStorage persistence & Canvas trend graph",
     ],
-    stack: ["To be verified against repository in Phase 2"],
+    stack: [
+      "HTML5",
+      "CSS3",
+      "JavaScript (ES6)",
+      "Service Worker (PWA)",
+      "SVG & HTML5 Canvas",
+      "localStorage",
+    ],
     githubUrl: "https://github.com/pandeyadityanew-web/carbonwise-ai",
     liveUrl: null,
+    note: "Verified against repository: lightweight vanilla PWA with rule-based Smart Coach and illustrative benchmark/simulation models.",
   },
 ];

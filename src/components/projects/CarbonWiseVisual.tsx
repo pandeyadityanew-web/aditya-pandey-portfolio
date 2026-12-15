@@ -1,90 +1,96 @@
-import { Leaf, SlidersHorizontal, Sparkles } from "lucide-react";
-import { SignalDot } from "@/components/ui/SignalDot";
+"use client";
 
-const categories = [
-  { label: "Transport", share: 38, color: "bg-signal" },
-  { label: "Home Utilities", share: 29, color: "bg-bone" },
-  { label: "Food & Diet", share: 21, color: "bg-bone/55" },
-  { label: "Lifestyle", share: 12, color: "bg-fog" },
+import { useState } from "react";
+import { Leaf, SlidersHorizontal, Sparkles } from "lucide-react";
+
+const BASE_CATEGORIES = [
+  { label: "Transport", base: 38 },
+  { label: "Home Utilities", base: 29 },
+  { label: "Food & Diet", base: 21 },
+  { label: "Lifestyle", base: 12 },
 ];
 
 export function CarbonWiseVisual() {
+  const [reductionPct, setReductionPct] = useState(20);
+
+  const projectedFactor = (100 - reductionPct) / 100;
+
   return (
-    <div className="rounded-lg border border-bone/15 bg-ink-elevated p-5 sm:p-7">
+    <div className="space-y-5">
       {/* Header */}
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-2 border-b border-bone/10 pb-4">
-        <div className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.14em] uppercase text-bone/85">
-          <SignalDot size="xs" />
-          <span>ENVIRONMENTAL ANALYTICS // PWA</span>
-        </div>
-        <span className="rounded border border-bone/15 px-2 py-0.5 font-mono text-[10px] tracking-[0.12em] uppercase text-fog">
-          ILLUSTRATIVE MOCKUP
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-ink/15 pb-3">
+        <span className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.14em] uppercase text-ink">
+          <Leaf className="h-3.5 w-3.5 text-signal" aria-hidden="true" />
+          <span>WHAT-IF EMISSIONS LAB</span>
+        </span>
+        <span className="font-mono text-[10px] tracking-[0.12em] uppercase text-ink/70">
+          ILLUSTRATIVE SIMULATION
         </span>
       </div>
 
-      {/* Score + Breakdown */}
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-12">
-        <div className="rounded-md border border-bone/12 bg-ink p-4 sm:col-span-5">
-          <p className="font-mono text-[10px] tracking-[0.12em] uppercase text-fog">
-            ANNUAL FOOTPRINT MODEL
-          </p>
-          <p className="mt-3 font-sans text-3xl font-semibold tracking-tight text-bone">
-            t CO₂e<span className="text-base font-normal text-fog"> / yr</span>
-          </p>
-          <p className="mt-2 font-mono text-[11px] leading-relaxed text-fog">
-            Benchmarked against regional (1.9 t), sustainable (2.0 t), and global (4.7 t) reference baselines.
-          </p>
+      {/* Interactive What-If Slider */}
+      <div className="bg-paper p-5">
+        <div className="flex items-center justify-between gap-4">
+          <label
+            htmlFor="carbon-whatif-slider"
+            className="inline-flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.06em] uppercase text-ink"
+          >
+            <SlidersHorizontal className="h-3.5 w-3.5 text-signal" aria-hidden="true" />
+            <span>Habit Shift Simulation</span>
+          </label>
+          <span className="bg-pale-yellow px-2.5 py-0.5 font-mono text-xs font-semibold text-ink tabular-nums">
+            -{reductionPct}% illustrative shift
+          </span>
         </div>
 
-        <div className="rounded-md border border-bone/12 bg-ink p-4 sm:col-span-7">
-          <p className="mb-3 font-mono text-[10px] tracking-[0.12em] uppercase text-fog">
-            EMISSIONS BREAKDOWN (4 CATEGORIES)
-          </p>
-          <div className="space-y-2.5">
-            {categories.map((cat) => (
+        <input
+          id="carbon-whatif-slider"
+          type="range"
+          min={0}
+          max={50}
+          step={5}
+          value={reductionPct}
+          onChange={(e) => setReductionPct(Number(e.target.value))}
+          className="mt-4 w-full accent-signal cursor-pointer"
+        />
+
+        {/* Category Breakdown Bars */}
+        <div className="mt-5 space-y-3">
+          {BASE_CATEGORIES.map((cat) => {
+            const projectedWidth = Math.max(6, Math.round(cat.base * projectedFactor));
+            return (
               <div key={cat.label} className="space-y-1">
-                <div className="flex items-center justify-between font-mono text-[11px] text-bone/85">
+                <div className="flex items-center justify-between font-mono text-[11px] text-ink">
                   <span>{cat.label}</span>
-                  <span className="text-fog">Illustrative</span>
+                  <span className="text-muted">
+                    {cat.base}% → {projectedWidth}% (illustrative)
+                  </span>
                 </div>
-                <div className="h-1.5 w-full overflow-hidden rounded-full bg-bone/10">
+                <div className="relative h-2 w-full bg-ink/10">
                   <div
-                    className={`h-full rounded-full ${cat.color}`}
-                    style={{ width: `${cat.share}%` }}
+                    className="absolute inset-y-0 left-0 bg-ink/20"
+                    style={{ width: `${cat.base}%` }}
+                  />
+                  <div
+                    className="relative h-full bg-signal transition-all duration-200"
+                    style={{ width: `${projectedWidth}%` }}
                   />
                 </div>
               </div>
-            ))}
-          </div>
+            );
+          })}
         </div>
       </div>
 
-      {/* What-If Simulator & Smart Coach */}
-      <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <div className="rounded-md border border-bone/12 bg-ink p-4">
-          <div className="mb-2 flex items-center gap-2 font-mono text-[10px] tracking-[0.12em] uppercase text-signal">
-            <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>WHAT-IF SIMULATION</span>
-          </div>
-          <p className="text-xs leading-relaxed text-bone/80">
-            Interactive habit sliders compare current vs. projected footprint, tree equivalents, and estimated utility/fuel savings.
-          </p>
-        </div>
-
-        <div className="rounded-md border border-bone/12 bg-ink p-4">
-          <div className="mb-2 flex items-center gap-2 font-mono text-[10px] tracking-[0.12em] uppercase text-bone/80">
-            <Sparkles className="h-3.5 w-3.5 text-signal" aria-hidden="true" />
-            <span>SMART COACH &amp; HABITS</span>
-          </div>
-          <p className="text-xs leading-relaxed text-bone/80">
-            Rule-based audit surfaces top emission drivers, 5 actionable tips, and a 30-day challenge.
-          </p>
-        </div>
-      </div>
-
-      <div className="mt-4 flex items-center gap-2 font-mono text-[10px] tracking-[0.1em] uppercase text-fog">
-        <Leaf className="h-3.5 w-3.5 text-signal" aria-hidden="true" />
-        <span>Zero-dependency HTML5 / CSS3 / ES6 PWA · Offline Service Worker</span>
+      {/* Rule-Based Smart Coach Note */}
+      <div className="flex items-start gap-3 bg-pale-yellow/80 p-4">
+        <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-signal" aria-hidden="true" />
+        <p className="text-xs leading-relaxed text-ink">
+          <strong className="font-mono uppercase">Smart Coach (Rule-Based):</strong>{" "}
+          {reductionPct >= 25
+            ? "Prioritizing transit & utility shifts moves the illustrative baseline closer to the 2.0 t CO₂e/year sustainable target."
+            : "Increase the habit-shift slider to preview how transport and electricity changes affect the illustrative category mix."}
+        </p>
       </div>
     </div>
   );

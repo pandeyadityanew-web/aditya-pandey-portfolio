@@ -4,7 +4,8 @@ import { useEffect, useRef } from "react";
 import { siteConfig } from "@/content/site";
 import { getGsap, prefersReducedMotion } from "@/lib/animations/gsap";
 import { SignalDot } from "@/components/ui/SignalDot";
-import { SketchBracket } from "@/components/ui/SketchAnnotation";
+import { SketchArrow } from "@/components/ui/SketchAnnotation";
+import { PixelBuilderSprite } from "@/components/ui/PixelBuilderSprite";
 
 export function AboutSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -19,14 +20,14 @@ export function AboutSection() {
       gsap.from("[data-about-reveal]", {
         y: 18,
         opacity: 0.2,
-        duration: 0.6,
-        stagger: 0.06,
+        duration: 0.65,
+        stagger: 0.08,
         ease: "power2.out",
         immediateRender: false,
         clearProps: "transform,opacity",
         scrollTrigger: {
           trigger: sectionRef.current,
-          start: "top 82%",
+          start: "top 80%",
           once: true,
         },
       });
@@ -40,132 +41,116 @@ export function AboutSection() {
       id="about"
       ref={sectionRef}
       aria-labelledby="about-heading"
-      className="relative border-b border-ink/15 bg-paper py-20 text-ink sm:py-28 lg:py-32"
+      className="relative overflow-hidden bg-paper py-24 text-ink sm:py-32 lg:py-36"
     >
-      <div className="mx-auto max-w-[var(--container-max)] px-5 sm:px-8 lg:px-12">
-        {/* Section Header */}
+      {/* Subtle notebook margin rule on desktop */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 left-[max(1.5rem,calc(50%-40rem))] hidden w-px bg-signal/20 xl:block"
+      />
+
+      <div className="relative mx-auto max-w-[var(--container-max)] px-5 sm:px-8 lg:px-12">
+        {/* Top Notebook Margin Header */}
         <div
           data-about-reveal
-          className="mb-12 flex flex-wrap items-center justify-between gap-4 border-b border-ink/15 pb-5"
+          className="mb-12 flex flex-wrap items-center justify-between gap-4"
         >
-          <div className="inline-flex items-center gap-2.5 font-mono text-xs tracking-[0.16em] uppercase text-ink">
+          <span className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.16em] uppercase text-ink">
             <SignalDot size="sm" />
-            <span>01 // ABOUT THE BUILDER</span>
-          </div>
-          <span className="font-mono text-[11px] tracking-[0.14em] uppercase text-muted">
-            TCET · MUMBAI · B.TECH AI &amp; ML
+            <span>01 // BUILDER&apos;S NOTEBOOK</span>
+          </span>
+          <span className="font-hand text-2xl text-signal">
+            notebook // page 01
           </span>
         </div>
 
-        {/* Manifesto Grid */}
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-12">
-          {/* Left Column: Headline + Handwritten Margin Note + Identity Card */}
-          <div data-about-reveal className="relative lg:col-span-5">
-            <SketchBracket className="mb-4 h-7 w-7 text-ink/55" />
+        {/* Overlapping Asymmetric Notebook Spread */}
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10">
+          {/* Left: Oversized Manifesto Headline + Handwritten Doodles */}
+          <div data-about-reveal className="lg:col-span-6">
             <h2
               id="about-heading"
-              className="font-sans text-4xl font-bold leading-[1.02] tracking-[-0.035em] text-ink sm:text-5xl"
+              className="font-sans text-4xl font-bold leading-[0.98] tracking-[-0.04em] text-ink sm:text-6xl"
             >
-              Still curious.{" "}
-              <span className="block">
-                <span className="bg-pale-yellow px-1.5 font-serif text-[1.08em] font-normal italic">
+              Still curious.
+              <span className="mt-1 block">
+                <span className="bg-pale-yellow px-2 font-serif text-[1.08em] font-normal italic">
                   Always
                 </span>{" "}
                 building.
               </span>
             </h2>
 
-            <p className="mt-4 font-hand text-2xl text-signal">
-              less slide decks, more working systems ↗
-            </p>
+            <div className="mt-6 flex items-center gap-4">
+              <PixelBuilderSprite
+                pose="notebook"
+                interactive={false}
+                className="w-16 shrink-0"
+              />
+              <SketchArrow className="h-7 w-14 text-ink/60" />
+              <p className="font-hand text-2xl text-ink/80">
+                less slide decks, more working systems
+              </p>
+            </div>
 
-            {/* Compact Builder Identity Spec Box */}
-            <div className="mt-8 border border-ink bg-paper-warm p-5 editorial-shadow">
-              <div className="mb-3 flex items-center justify-between border-b border-ink/15 pb-2.5">
-                <span className="font-mono text-[10px] tracking-[0.14em] uppercase text-muted">
-                  BUILDER DOSSIER
-                </span>
-                <SignalDot live size="xs" />
+            {/* Unboxed Academic & Community Specs */}
+            <div className="mt-12 space-y-5 border-l-2 border-ink/20 pl-5">
+              <div>
+                <p className="font-mono text-[10px] tracking-[0.16em] uppercase text-muted">
+                  EDUCATION // 2024–2028
+                </p>
+                <p className="mt-1 text-base font-semibold text-ink">
+                  Thakur College of Engineering and Technology
+                </p>
+                <p className="font-mono text-xs text-ink/75">
+                  Third-Year B.Tech — Artificial Intelligence &amp; Machine Learning
+                </p>
               </div>
-              <dl className="grid grid-cols-2 gap-4 font-mono text-xs">
-                <div>
-                  <dt className="text-[10px] tracking-[0.12em] uppercase text-muted">
-                    Academic Year
-                  </dt>
-                  <dd className="mt-1 font-medium text-ink">
-                    Third-Year B.Tech
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-[10px] tracking-[0.12em] uppercase text-muted">
-                    Discipline
-                  </dt>
-                  <dd className="mt-1 font-medium text-ink">
-                    AI &amp; Machine Learning
-                  </dd>
-                </div>
-                <div className="col-span-2 border-t border-ink/10 pt-3">
-                  <dt className="text-[10px] tracking-[0.12em] uppercase text-muted">
-                    Institution
-                  </dt>
-                  <dd className="mt-1 font-medium text-ink">
-                    Thakur College of Engineering and Technology
-                  </dd>
-                </div>
-              </dl>
+
+              <div>
+                <p className="font-mono text-[10px] tracking-[0.16em] uppercase text-muted">
+                  COMMUNITY &amp; LEADERSHIP
+                </p>
+                <p className="mt-1 text-sm text-ink-soft">
+                  Secretary, ACM SIGAI Student Chapter (TCET) · Former Joint
+                  Secretary, Rotaract Club of TCET
+                </p>
+              </div>
             </div>
           </div>
 
-          {/* Right Column: Scannable Manifesto Blocks */}
-          <div data-about-reveal className="space-y-6 lg:col-span-7">
-            <p className="border-l-4 border-signal pl-5 text-xl font-medium leading-[1.45] tracking-[-0.015em] text-ink sm:text-2xl">
-              {siteConfig.about.lead}
+          {/* Right: Manifesto Narrative + Unboxed Margin Callouts */}
+          <div data-about-reveal className="space-y-8 lg:col-span-6 lg:pt-4">
+            <p className="text-xl font-medium leading-[1.45] tracking-[-0.015em] text-ink sm:text-2xl">
+              <span className="bg-soft-green/45 px-1">
+                {siteConfig.about.lead}
+              </span>
             </p>
 
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <div className="space-y-5 text-base leading-[1.75] text-ink-soft sm:text-lg">
               {siteConfig.about.paragraphs.map((paragraph, index) => (
-                <div
-                  key={index}
-                  className="border border-ink/15 bg-paper-warm/70 p-5"
-                >
-                  <span className="mb-2 block font-mono text-[10px] tracking-[0.14em] uppercase text-muted">
-                    NOTE 0{index + 1}
+                <p key={index}>{paragraph}</p>
+              ))}
+            </div>
+
+            {/* Unboxed Three-Pillar Margin Notes */}
+            <div className="grid grid-cols-1 gap-6 pt-6 sm:grid-cols-3">
+              {siteConfig.about.pillars.map((pillar) => (
+                <div key={pillar.code} className="space-y-1.5">
+                  <span className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.14em] uppercase text-signal">
+                    <SignalDot size="xs" />
+                    {pillar.code}
                   </span>
-                  <p className="text-sm leading-[1.7] text-ink-soft sm:text-[0.975rem]">
-                    {paragraph}
+                  <h3 className="text-base font-semibold tracking-tight text-ink">
+                    {pillar.title}
+                  </h3>
+                  <p className="text-xs leading-relaxed text-muted">
+                    {pillar.description}
                   </p>
                 </div>
               ))}
             </div>
           </div>
-        </div>
-
-        {/* Three Focus Pillars */}
-        <div
-          data-about-reveal
-          className="mt-16 grid grid-cols-1 gap-6 border-t border-ink/15 pt-10 md:grid-cols-3 lg:mt-20"
-        >
-          {siteConfig.about.pillars.map((pillar, idx) => (
-            <div
-              key={pillar.code}
-              className={`border border-ink p-5 ${
-                idx === 1 ? "bg-pale-yellow/55" : "bg-paper-warm"
-              }`}
-            >
-              <div className="mb-3 flex items-center justify-between">
-                <span className="font-mono text-[11px] tracking-[0.14em] uppercase text-ink/70">
-                  {pillar.code}
-                </span>
-                <SignalDot size="xs" />
-              </div>
-              <h3 className="text-lg font-semibold tracking-[-0.02em] text-ink">
-                {pillar.title}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink-soft">
-                {pillar.description}
-              </p>
-            </div>
-          ))}
         </div>
       </div>
     </section>

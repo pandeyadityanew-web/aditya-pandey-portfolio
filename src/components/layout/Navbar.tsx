@@ -63,50 +63,55 @@ export function Navbar() {
         "fixed inset-x-0 top-0 z-50 transition-transform duration-300 ease-out",
         shouldHide ? "-translate-y-full" : "translate-y-0",
         scrolled || mobileOpen
-          ? "border-b border-bone/12 bg-ink/90 backdrop-blur-md"
-          : "border-b border-transparent bg-ink/70 backdrop-blur-sm"
+          ? "border-b border-ink/15 bg-paper/95 backdrop-blur-md"
+          : "border-b border-ink/10 bg-paper/85 backdrop-blur-sm"
       )}
     >
       <div className="mx-auto flex h-[var(--nav-height)] max-w-[var(--container-max)] items-center justify-between px-5 sm:px-8 lg:px-12">
         {/* Brand Mark */}
         <a
           href="#top"
-          className="group inline-flex min-h-[44px] items-center gap-2.5 text-bone transition-colors hover:text-bone/80"
+          className="group inline-flex min-h-[44px] items-center gap-2.5 text-ink transition-colors hover:text-signal"
         >
           <SignalDot live size="sm" />
-          <span className="font-mono text-xs font-medium tracking-[0.16em] uppercase">
+          <span className="font-mono text-xs font-semibold tracking-[0.16em] uppercase">
             {siteConfig.shortMark}
           </span>
         </a>
 
-        {/* Desktop Navigation */}
+        {/* Desktop Numbered Navigation */}
         <nav
           aria-label="Primary navigation"
-          className="hidden items-center gap-7 lg:flex"
+          className="hidden items-center gap-6 lg:flex"
         >
-          {siteConfig.navItems.map((item) => (
+          {siteConfig.navItems.map((item, idx) => (
             <a
               key={item.sectionId}
               href={item.href}
-              className="group relative inline-flex min-h-[44px] items-center text-sm font-medium tracking-[-0.01em] text-bone/75 transition-colors hover:text-bone"
+              className="group inline-flex min-h-[44px] items-center gap-1.5 text-sm font-medium tracking-[-0.01em] text-ink/75 transition-colors hover:text-ink"
             >
-              <span>{item.label}</span>
-              <span
-                aria-hidden="true"
-                className="ml-1.5 h-1 w-1 rounded-full bg-signal opacity-0 transition-opacity group-hover:opacity-100"
-              />
+              <span className="font-mono text-[10px] text-muted transition-colors group-hover:text-signal">
+                0{idx + 1}
+              </span>
+              <span className="relative">
+                {item.label}
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-0 -bottom-0.5 h-[1.5px] origin-left scale-x-0 bg-signal transition-transform duration-200 group-hover:scale-x-100"
+                />
+              </span>
             </a>
           ))}
         </nav>
 
-        {/* Right Telemetry + CTA */}
+        {/* Right Telemetry + Editorial CTA */}
         <div className="hidden items-center gap-5 lg:flex">
-          <div className="border-l border-bone/15 pl-5">
+          <div className="border-l border-ink/15 pl-5">
             <MumbaiClock />
           </div>
           <a
             href="#contact"
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-bone/25 bg-bone/5 px-4 py-1.5 font-mono text-xs tracking-[0.06em] text-bone transition-colors hover:border-signal hover:bg-signal hover:text-ink"
+            className="inline-flex min-h-[38px] items-center gap-1.5 border border-ink bg-pale-yellow px-4 py-1.5 font-mono text-xs font-medium tracking-[0.06em] text-ink editorial-shadow transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-signal hover:text-paper"
           >
             <span>Say hello</span>
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -122,7 +127,7 @@ export function Navbar() {
             aria-controls="mobile-nav-drawer"
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-bone/20 bg-graphite/40 text-bone transition-colors hover:border-signal"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center border border-ink bg-paper-warm text-ink transition-colors hover:border-signal hover:text-signal"
           >
             {mobileOpen ? (
               <X className="h-5 w-5" aria-hidden="true" />
@@ -137,10 +142,10 @@ export function Navbar() {
       {mobileOpen && (
         <div
           id="mobile-nav-drawer"
-          className="border-t border-bone/12 bg-ink px-5 pb-6 pt-4 lg:hidden"
+          className="border-t border-ink/15 bg-paper px-5 pb-6 pt-4 lg:hidden"
         >
-          <div className="mb-4 flex items-center justify-between border-b border-bone/10 pb-3 sm:hidden">
-            <span className="font-mono text-[11px] tracking-[0.14em] uppercase text-fog">
+          <div className="mb-4 flex items-center justify-between border-b border-ink/10 pb-3 sm:hidden">
+            <span className="font-mono text-[11px] tracking-[0.14em] uppercase text-muted">
               Local Node
             </span>
             <MumbaiClock />
@@ -151,24 +156,24 @@ export function Navbar() {
                 key={item.sectionId}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="flex min-h-[44px] items-center justify-between border-b border-bone/8 py-2.5 text-base font-medium text-bone/90 transition-colors hover:text-signal"
+                className="flex min-h-[44px] items-center justify-between border-b border-ink/10 py-2.5 text-base font-medium text-ink transition-colors hover:text-signal"
               >
                 <span>{item.label}</span>
-                <span className="font-mono text-[11px] text-fog">
+                <span className="font-mono text-[11px] text-muted">
                   0{idx + 1}
                 </span>
               </a>
             ))}
           </nav>
           <div className="mt-5 flex items-center justify-between">
-            <span className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.12em] uppercase text-fog">
+            <span className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.12em] uppercase text-muted">
               <SignalDot live size="xs" />
               Mumbai, India
             </span>
             <a
               href="#contact"
               onClick={() => setMobileOpen(false)}
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-signal px-4 py-2 font-mono text-xs font-medium tracking-[0.06em] text-ink"
+              className="inline-flex min-h-[44px] items-center gap-1.5 border border-ink bg-signal px-4 py-2 font-mono text-xs font-medium tracking-[0.06em] text-paper"
             >
               <span>Say hello</span>
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

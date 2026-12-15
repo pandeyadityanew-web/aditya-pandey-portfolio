@@ -12,7 +12,7 @@ export function Footer() {
         <div className="space-y-2">
           <div className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.16em] uppercase text-fog">
             <SignalDot live size="xs" />
-            <span>PHASE 1 FOUNDATION // MORE SECTIONS IN PHASE 2–3</span>
+            <span>PHASE 2 // RECOGNITION, SKILLS &amp; CONTACT IN PHASE 3</span>
           </div>
           <p className="text-lg font-medium tracking-tight text-bone">
             {siteConfig.name} — {siteConfig.roleLine}

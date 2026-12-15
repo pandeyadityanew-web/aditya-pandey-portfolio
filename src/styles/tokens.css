@@ -1,19 +1,26 @@
 :root {
-  /* Core Control Room Palette */
-  --color-ink: #0E0F0C;
-  --color-bone: #ECE8DC;
+  /* Editorial Builder Palette */
+  --color-paper: #F7F5EF;
+  --color-paper-warm: #EFECE2;
+  --color-ink: #171713;
+  --color-ink-soft: #2B2B25;
+  --color-muted: #88867D;
   --color-signal: #FF4B1F;
-  --color-graphite: #2A2B27;
-  --color-fog: #8C8A80;
+  --color-pale-yellow: #F0E8C9;
+  --color-soft-green: #B8C6A5;
 
-  /* Derived Surface & Hairline Tokens */
-  --color-ink-elevated: #161713;
-  --color-bone-muted: #E2DDD0;
-  --color-rule-dark: rgba(236, 232, 220, 0.14);
-  --color-rule-light: rgba(14, 15, 12, 0.14);
-  --color-signal-glow: rgba(255, 75, 31, 0.22);
+  /* Compatibility aliases for existing Phase 2 sections until Phase C/D */
+  --color-bone: #F7F5EF;
+  --color-graphite: #2B2B25;
+  --color-fog: #88867D;
+  --color-ink-elevated: #22221D;
+  --color-bone-muted: #EFECE2;
 
-  /* Layout & Spacing */
+  /* Hairlines & Surfaces */
+  --color-rule-ink: rgba(23, 23, 19, 0.14);
+  --color-rule-paper: rgba(247, 245, 239, 0.16);
+
+  /* Layout */
   --nav-height: 4.25rem;
   --container-max: 84rem;
 }

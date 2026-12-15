@@ -2,9 +2,16 @@
 @import "../styles/tokens.css";
 
 @theme inline {
+  --color-paper: var(--color-paper);
+  --color-paper-warm: var(--color-paper-warm);
   --color-ink: var(--color-ink);
-  --color-bone: var(--color-bone);
+  --color-ink-soft: var(--color-ink-soft);
+  --color-muted: var(--color-muted);
   --color-signal: var(--color-signal);
+  --color-pale-yellow: var(--color-pale-yellow);
+  --color-soft-green: var(--color-soft-green);
+
+  --color-bone: var(--color-bone);
   --color-graphite: var(--color-graphite);
   --color-fog: var(--color-fog);
   --color-ink-elevated: var(--color-ink-elevated);
@@ -12,20 +19,21 @@
 
   --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
+  --font-hand: var(--font-caveat), cursive;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 @layer base {
   html {
-    background-color: var(--color-ink);
-    color: var(--color-bone);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
     scroll-behavior: smooth;
     overflow-x: clip;
   }
 
   body {
-    background-color: var(--color-ink);
-    color: var(--color-bone);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -33,7 +41,7 @@
   }
 
   ::selection {
-    background-color: var(--color-signal);
+    background-color: var(--color-pale-yellow);
     color: var(--color-ink);
   }
 
@@ -43,10 +51,19 @@
   }
 }
 
-/* Subtle paper/console grain overlay (pure CSS SVG data URI, zero network cost) */
-.control-grain {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+/* Subtle tactile paper grain overlay */
+.paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
   background-repeat: repeat;
+}
+
+/* Stepped editorial shadow inspired by tactile print/pixel craft */
+.editorial-shadow {
+  box-shadow: 4px 4px 0 0 var(--color-ink);
+}
+
+.editorial-shadow-signal {
+  box-shadow: 4px 4px 0 0 var(--color-signal);
 }
 
 /* Signal dot pulse animation */
@@ -54,7 +71,7 @@
   0%, 100% {
     opacity: 1;
     transform: scale(1);
-    box-shadow: 0 0 0 0 rgba(255, 75, 31, 0.55);
+    box-shadow: 0 0 0 0 rgba(255, 75, 31, 0.5);
   }
   50% {
     opacity: 0.85;

@@ -29,13 +29,13 @@ export function MumbaiClock({ className }: MumbaiClockProps) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 font-mono text-[11px] tracking-[0.12em] uppercase text-fog tabular-nums",
+        "inline-flex items-center gap-1.5 font-mono text-[11px] tracking-[0.12em] uppercase text-muted tabular-nums",
         className
       )}
       aria-label={`Mumbai local time ${time} IST`}
     >
-      <span className="text-bone/60">BOM</span>
-      <span className="text-bone">{time}</span>
+      <span className="text-ink/55">BOM</span>
+      <span className="font-medium text-ink">{time}</span>
       <span>IST</span>
     </span>
   );

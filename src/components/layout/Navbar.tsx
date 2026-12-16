@@ -9,7 +9,7 @@ import { SignalDot } from "@/components/ui/SignalDot";
 import { Magnetic } from "@/components/ui/Magnetic";
 
 export function Navbar() {
-  const [hidden, setHidden] = useState(false);
+  const [hidden, setHidden] = useState(true);
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [focusInside, setFocusInside] = useState(false);
@@ -19,10 +19,11 @@ export function Navbar() {
   useEffect(() => {
     const onScroll = () => {
       const currentY = window.scrollY;
-      setScrolled(currentY > 24);
+      const heroThreshold = Math.max(420, window.innerHeight * 0.72);
+      setScrolled(currentY > heroThreshold);
 
-      if (currentY < 80) {
-        setHidden(false);
+      if (currentY <= heroThreshold) {
+        setHidden(true);
       } else if (currentY > lastScrollY.current + 6) {
         setHidden(true);
       } else if (currentY < lastScrollY.current - 6) {
@@ -32,6 +33,7 @@ export function Navbar() {
       lastScrollY.current = currentY;
     };
 
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);

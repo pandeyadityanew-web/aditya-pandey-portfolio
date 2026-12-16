@@ -153,6 +153,14 @@ export function CustomCursor() {
 
     const onPointerMove = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return;
+      const target = e.target as HTMLElement | null;
+      // Yield to Elias's built-in InkCursor inside #top
+      if (target?.closest("#top")) {
+        visible = false;
+        indicator.style.opacity = "0";
+        return;
+      }
+
       currentX = e.clientX;
       currentY = e.clientY;
       if (!visible) {
@@ -173,7 +181,6 @@ export function CustomCursor() {
       }
 
       // Contextual label check via closest [data-cursor]
-      const target = e.target as HTMLElement | null;
       const cursorEl = target?.closest<HTMLElement>("[data-cursor]");
       const nextLabel = cursorEl?.dataset.cursor ?? "";
       if (nextLabel !== activeLabel) {

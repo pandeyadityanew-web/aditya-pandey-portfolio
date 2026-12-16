@@ -10,6 +10,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { CustomCursor } from "@/components/ui/CustomCursor";
+import { ScrollProgressRail } from "@/components/ui/ScrollProgressRail";
 
 const interTight = Inter_Tight({
   variable: "--font-inter-tight",
@@ -64,6 +65,7 @@ export default function RootLayout({
         </a>
         <SmoothScroll />
         <CustomCursor />
+        <ScrollProgressRail />
         <Navbar />
         <main id="main-content" className="flex-1">
           {children}

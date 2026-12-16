@@ -13,11 +13,10 @@ export type BuilderPose =
   | "notebook";
 
 const INTERACTIVE_STATES = [
-  { label: "Idle", note: "sketching ideas..." },
-  { label: "Thinking", note: "still figuring it out" },
-  { label: "Building", note: "shipping code" },
-  { label: "Testing", note: "checking edge cases" },
-  { label: "Focused", note: "locked in" },
+  { label: "IDLE", note: "sketching ideas..." },
+  { label: "THINKING", note: "examining a question" },
+  { label: "BUILDING", note: "working at the computer" },
+  { label: "TESTING", note: "inspecting an experiment" },
 ] as const;
 
 const WORKSTATION_SPRITE: string[] = [

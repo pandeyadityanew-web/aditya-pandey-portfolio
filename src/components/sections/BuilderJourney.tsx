@@ -12,6 +12,8 @@ import {
   PixelBuilderSprite,
   type BuilderPose,
 } from "@/components/ui/PixelBuilderSprite";
+import { EditorialReveal } from "@/components/ui/EditorialReveal";
+import { ScrambleText } from "@/components/ui/ScrambleText";
 
 interface JourneyStage {
   num: string;
@@ -134,24 +136,34 @@ export function BuilderJourney() {
       aria-labelledby="journey-heading"
       className="relative overflow-hidden bg-ink py-20 text-paper sm:py-28"
     >
-      <div className="mx-auto max-w-[var(--container-max)] px-5 sm:px-8 lg:px-12">
+      {/* Cropped oversized background index for visual depth */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-6 bottom-2 select-none font-mono text-[10rem] font-bold leading-none tracking-tighter text-paper/[0.03] sm:text-[16rem]"
+      >
+        01→05
+      </div>
+
+      <div className="relative mx-auto max-w-[var(--container-max)] px-5 sm:px-8 lg:px-12">
         {/* Top Unboxed Header */}
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="mb-2 inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.18em] uppercase text-pale-yellow">
               <SignalDot live size="xs" />
-              <span>A WORK IN PROGRESS</span>
+              <ScrambleText text="A WORK IN PROGRESS" />
             </p>
-            <h2
-              id="journey-heading"
-              className="font-sans text-3xl font-bold tracking-[-0.035em] text-paper sm:text-5xl"
-            >
-              Five things I{" "}
-              <span className="font-serif text-[1.08em] font-normal italic text-pale-yellow">
-                keep
-              </span>{" "}
-              doing.
-            </h2>
+            <EditorialReveal>
+              <h2
+                id="journey-heading"
+                className="font-sans text-3xl font-bold tracking-[-0.035em] text-paper sm:text-5xl"
+              >
+                Five things I{" "}
+                <span className="font-serif text-[1.08em] font-normal italic text-pale-yellow">
+                  keep
+                </span>{" "}
+                doing.
+              </h2>
+            </EditorialReveal>
           </div>
           <p className="font-hand text-2xl text-paper/75">
             select a waypoint along the path →

@@ -6,6 +6,8 @@ import { getGsap, prefersReducedMotion } from "@/lib/animations/gsap";
 import { SignalDot } from "@/components/ui/SignalDot";
 import { SketchArrow } from "@/components/ui/SketchAnnotation";
 import { PixelBuilderSprite } from "@/components/ui/PixelBuilderSprite";
+import { EditorialReveal } from "@/components/ui/EditorialReveal";
+import { ScrambleText } from "@/components/ui/ScrambleText";
 
 export function AboutSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -49,6 +51,14 @@ export function AboutSection() {
         className="pointer-events-none absolute inset-y-0 left-[max(1.5rem,calc(50%-40rem))] hidden w-px bg-signal/20 xl:block"
       />
 
+      {/* Oversized cropped background numeral */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-6 bottom-0 select-none font-serif text-[18rem] italic leading-none text-ink/[0.03] sm:text-[24rem]"
+      >
+        02
+      </div>
+
       <div className="relative mx-auto max-w-[var(--container-max)] px-5 sm:px-8 lg:px-12">
         {/* Top Notebook Margin Header */}
         <div
@@ -57,7 +67,7 @@ export function AboutSection() {
         >
           <span className="inline-flex items-center gap-2 font-mono text-xs tracking-[0.16em] uppercase text-ink">
             <SignalDot size="sm" />
-            <span>01 // BUILDER&apos;S NOTEBOOK</span>
+            <ScrambleText text="02 // BUILDER'S NOTEBOOK" />
           </span>
           <span className="font-hand text-2xl text-signal">
             notebook // page 01
@@ -68,18 +78,20 @@ export function AboutSection() {
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10">
           {/* Left: Oversized Manifesto Headline + Handwritten Doodles */}
           <div data-about-reveal className="lg:col-span-6">
-            <h2
-              id="about-heading"
-              className="font-sans text-4xl font-bold leading-[0.98] tracking-[-0.04em] text-ink sm:text-6xl"
-            >
-              Still curious.
-              <span className="mt-1 block">
-                <span className="bg-pale-yellow px-2 font-serif text-[1.08em] font-normal italic">
-                  Always
-                </span>{" "}
-                building.
-              </span>
-            </h2>
+            <EditorialReveal>
+              <h2
+                id="about-heading"
+                className="font-sans text-4xl font-bold leading-[0.98] tracking-[-0.04em] text-ink sm:text-6xl"
+              >
+                Still curious.
+                <span className="mt-1 block">
+                  <span className="bg-pale-yellow px-2 font-serif text-[1.08em] font-normal italic">
+                    Always
+                  </span>{" "}
+                  building.
+                </span>
+              </h2>
+            </EditorialReveal>
 
             <div className="mt-6 flex items-center gap-4">
               <PixelBuilderSprite
@@ -88,9 +100,14 @@ export function AboutSection() {
                 className="w-16 shrink-0"
               />
               <SketchArrow className="h-7 w-14 text-ink/60" />
-              <p className="font-hand text-2xl text-ink/80">
-                less slide decks, more working systems
-              </p>
+              <div>
+                <p className="font-hand text-2xl text-ink/80">
+                  less slide decks, more working systems
+                </p>
+                <span className="inline-block -rotate-1 bg-soft-green/45 px-2 py-0.5 font-hand text-base text-ink/80">
+                  built from curiosity, not templates
+                </span>
+              </div>
             </div>
 
             {/* Unboxed Academic & Community Specs */}

@@ -12,6 +12,8 @@ import {
 import { SignalDot } from "@/components/ui/SignalDot";
 import { PixelBuilderSprite } from "@/components/ui/PixelBuilderSprite";
 import { Magnetic } from "@/components/ui/Magnetic";
+import { InteractivePaperGrid } from "@/components/ui/InteractivePaperGrid";
+import { ScrambleText } from "@/components/ui/ScrambleText";
 
 export function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -88,6 +90,7 @@ export function HeroSection() {
       aria-labelledby="hero-heading"
       className="relative min-h-[100svh] overflow-hidden bg-paper pt-[var(--nav-height)] text-ink"
     >
+      <InteractivePaperGrid />
       <div
         aria-hidden="true"
         className="paper-grain pointer-events-none absolute inset-0"
@@ -113,7 +116,7 @@ export function HeroSection() {
         >
           <p className="inline-flex flex-wrap items-center gap-2 font-mono text-[11px] tracking-[0.14em] uppercase text-ink/80">
             <SignalDot live size="xs" />
-            <span className="font-semibold text-ink">ADITYA PANDEY</span>
+            <ScrambleText text="ADITYA PANDEY" className="font-semibold text-ink" />
             <span className="text-muted">·</span>
             <span>{siteConfig.roleLine}</span>
           </p>
@@ -126,13 +129,17 @@ export function HeroSection() {
         <div className="relative my-auto py-10 lg:py-12">
           <div
             data-hero-reveal
-            className="mb-3 flex items-center gap-3 sm:ml-2"
+            className="mb-3 flex flex-wrap items-center gap-3 sm:ml-2"
           >
-            <span className="font-mono text-[10px] tracking-[0.18em] uppercase text-muted">
-              A WORK IN PROGRESS
-            </span>
+            <ScrambleText
+              text="A WORK IN PROGRESS"
+              className="font-mono text-[10px] tracking-[0.18em] uppercase text-muted"
+            />
             <span className="font-hand text-2xl text-signal">
               still figuring it out ↘
+            </span>
+            <span className="hidden rounded-sm border border-ink/15 bg-pale-yellow/70 px-2 py-0.5 font-mono text-[10px] tracking-[0.1em] uppercase text-ink sm:inline">
+              question → idea → code
             </span>
           </div>
 
@@ -170,35 +177,54 @@ export function HeroSection() {
                 onMouseLeave={() => setBuildHovered(false)}
                 onFocus={() => setBuildHovered(true)}
                 onBlur={() => setBuildHovered(false)}
-                className={`relative inline-block cursor-pointer bg-pale-yellow px-2.5 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-signal ${
-                  buildHovered
-                    ? "font-hand text-[1.14em] font-semibold text-signal"
-                    : "font-serif text-[1.08em] font-normal italic text-ink"
-                }`}
+                onClick={() => setBuildHovered((prev) => !prev)}
+                className="relative inline-block whitespace-nowrap bg-pale-yellow px-2.5 align-baseline focus-visible:outline-2 focus-visible:outline-signal cursor-pointer select-none"
               >
-                BUILD
-                {buildHovered && (
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute -top-7 left-0 whitespace-nowrap font-hand text-lg font-medium text-signal sm:text-xl"
-                  >
-                    make → break → learn
-                  </span>
-                )}
+                {/* Fixed-width layout anchor prevents any width/line-wrap shift */}
+                <span
+                  className={`inline-block font-serif text-[1.06em] font-normal italic transition-opacity duration-200 ${
+                    buildHovered ? "opacity-0" : "opacity-100 text-ink"
+                  }`}
+                >
+                  BUILD
+                </span>
+                {/* Handwritten overlay centered inside the exact same box */}
+                <span
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute inset-0 flex items-center justify-center font-hand text-[1.06em] font-semibold text-signal transition-opacity duration-200 ${
+                    buildHovered ? "opacity-100" : "opacity-0"
+                  }`}
+                >
+                  BUILD
+                </span>
+                {/* Floating annotation */}
+                <span
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute -top-7 left-0 whitespace-nowrap font-hand text-lg font-medium tracking-normal text-signal transition-all duration-200 sm:text-xl ${
+                    buildHovered
+                      ? "translate-y-0 opacity-100"
+                      : "translate-y-1 opacity-0"
+                  }`}
+                >
+                  make → break → learn
+                </span>
+                {/* Scoped SVG underline strictly bound to BUILD */}
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 120 14"
+                  preserveAspectRatio="none"
                   fill="none"
-                  className="absolute -bottom-2 left-0 w-full text-signal"
+                  className="pointer-events-none absolute -bottom-1.5 left-0 h-3 w-full text-signal"
                 >
                   <path
                     data-hero-underline
-                    d="M2 9C32 3 82 3 118 10"
+                    d="M3 10C34 3 86 3 117 10"
                     stroke="currentColor"
-                    strokeWidth="2.5"
+                    strokeWidth="2.6"
                     strokeLinecap="round"
-                    strokeDasharray="140"
-                    strokeDashoffset="0"
+                    strokeDasharray="130"
+                    strokeDashoffset={buildHovered ? 0 : 12}
+                    className="transition-[stroke-dashoffset] duration-300 ease-out"
                   />
                 </svg>
               </span>{" "}

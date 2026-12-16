@@ -842,18 +842,19 @@ const BuilderNoteCrumple = () => {
   const reduceMotion = useReduce()
   const started = useIntroStarted()
   const isDesktop = useMediaQuery('(min-width: 1024px)')
+  const isTallDesktop = useMediaQuery('(min-width: 1024px) and (min-height: 840px)')
   const [webglFailed, setWebglFailed] = useState(false)
 
-  const cardWidth = isDesktop ? 350 : 260
-  const cardHeight = isDesktop ? 438 : 325
-  const sceneHeight = isDesktop ? 490 : 370
+  const cardWidth = isTallDesktop ? 260 : isDesktop ? 200 : 210
+  const cardHeight = isTallDesktop ? 325 : isDesktop ? 250 : 262
+  const sceneHeight = isTallDesktop ? 355 : isDesktop ? 275 : 295
 
   return (
     <m.section
       aria-label={LETTER.eyebrow || 'Builder Note'}
       className='ea-pad'
       initial={{ clipPath: 'inset(0% 0% 0% 100%)' }}
-      animate={started ? { clipPath: 'inset(-15% -15% -15% -15%)' } : undefined}
+      animate={started ? { clipPath: 'inset(-10% -10% -10% -10%)' } : undefined}
       transition={reveal(reduceMotion, MOTION.delays.pad, 1.15)}
     >
       <p className='sr-only'>{`${LETTER.greeting} ${LETTER.messages[0]}`}</p>
@@ -863,10 +864,10 @@ const BuilderNoteCrumple = () => {
           <img
             src='/builder-note.svg'
             alt="Builder Note: Dear tomorrow, I don't have all the answers. I build to find them — one working system at a time."
-            className='mx-auto h-auto w-[260px] -rotate-2 shadow-xl lg:w-[350px]'
+            className='mx-auto h-auto w-[210px] -rotate-2 shadow-xl lg:w-[250px]'
           />
         ) : (
-          <div className='relative w-full max-w-[320px] lg:max-w-[440px]'>
+          <div className='relative w-full max-w-[280px] lg:max-w-[360px]'>
             <PaperCrumple
               src='/builder-note.svg'
               alt="Builder Note: Dear tomorrow, I don't have all the answers. I build to find them — one working system at a time."
@@ -887,8 +888,8 @@ const BuilderNoteCrumple = () => {
               returnToOrigin
               onError={() => setWebglFailed(true)}
             />
-            <p className='pointer-events-none -mt-4 text-center font-mono text-[10px] tracking-[0.12em] uppercase text-ea-ink/70'>
-              hold &amp; drag anywhere on the note to crumple
+            <p className='pointer-events-none -mt-3 text-center font-mono text-[10px] tracking-[0.12em] uppercase text-ea-ink/70'>
+              hold &amp; drag to crumple
             </p>
           </div>
         )}
@@ -1524,11 +1525,11 @@ const BLOCK_CSS = `
 .ea-cta:focus-visible { border-color: var(--color-ea-ink); color: var(--color-ea-page); outline: 2px solid var(--color-ea-accent); outline-offset: 3px; }
 .ea-cta:focus-visible::before { transform: scale(14); }
 
-.ea-stage { padding-block: 12px 40px; }
+.ea-stage { padding-block: 8px 28px; }
 .ea-canvas {
   display: grid; grid-template-columns: minmax(0, 1fr);
   grid-template-areas: 'figure' 'intro' 'pad' 'book' 'socials';
-  row-gap: 40px;
+  row-gap: 24px;
 }
 .ea-figure { grid-area: figure; position: relative; container-type: inline-size; }
 .ea-layer { display: contents; }
@@ -1541,10 +1542,10 @@ const BLOCK_CSS = `
 .ea-name-first { font-size: 24cqw; margin-left: -0.039em; }
 .ea-name-last { align-self: flex-end; font-size: 21cqw; margin-right: -0.05em; }
 .ea-figure::after {
-  content: ''; display: block; width: 64cqw; height: 54cqw;
-  margin: 3cqw 0 0 auto; background: transparent;
+  content: ''; display: block; width: 64cqw; height: 42cqw;
+  margin: 2cqw 0 0 auto; background: transparent;
 }
-.ea-portrait { position: absolute; z-index: 1; top: 9cqw; left: 2cqw; height: calc(100% - 9cqw); width: auto; max-width: none; }
+.ea-portrait { position: absolute; z-index: 1; top: 8cqw; left: 0; height: calc(100% - 8cqw); width: auto; max-width: none; }
 
 .ea-intro { grid-area: intro; }
 .ea-intro-roles { display: flex; flex-wrap: wrap; gap: 0.75em; font-size: 11px; letter-spacing: 0.2em; margin-bottom: 14px; }
@@ -1567,7 +1568,7 @@ const BLOCK_CSS = `
 }
 
 .ea-pad { grid-area: pad; position: relative; }
-.ea-pad-inner { display: flex; flex-direction: column; height: 100%; min-height: 360px; }
+.ea-pad-inner { display: flex; flex-direction: column; height: 100%; min-height: 280px; }
 .ea-letter-sheet, .ea-letter-envelope-view { position: relative; display: flex; flex: 1; flex-direction: column; }
 .ea-letter-sheet { padding: 24px 22px 18px; border-radius: 4px; background: #fbf9f5; box-shadow: 0 18px 40px -18px rgb(23 20 18 / 0.45); }
 .ea-letter-eyebrow { padding-right: 64px; color: var(--color-ea-muted); font-size: 11px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; }
@@ -1628,18 +1629,17 @@ const BLOCK_CSS = `
 .ea-postmark-date { font-family: var(--font-ea-mono); font-weight: 400; letter-spacing: 0.04em; }
 
 @media (min-width: 1024px) and (min-aspect-ratio: 5/4) {
-  .ea-hero { display: grid; grid-template-rows: auto 1fr; min-height: max(100svh, 1060px); }
-  .ea-stage { position: relative; min-height: calc(var(--ea-w) * 621 / 1600 + 40px); padding: 0; }
+  .ea-hero { display: grid; grid-template-rows: auto 1fr; height: 100svh; min-height: 660px; }
+  .ea-stage { position: relative; min-height: 0; padding: 0; }
   .ea-canvas {
-    --ea-u: max(min(100cqw / 1280, (100cqh - 40px) / 621), 100cqw / 1600);
-    --ea-slack: max(0px, 100cqh - 685 * var(--ea-u));
-    --ea-head: calc(55 * var(--ea-u));
-    --ea-portrait-max: max(738 * var(--ea-u), 640px);
-    --ea-portrait-left: max(100cqw - 1070 * var(--ea-u), 221px);
-    --ea-top: max(10 * var(--ea-u) + var(--ea-slack) * 0.15, 100cqh - var(--ea-portrait-max) - var(--ea-head));
-    --ea-portrait-h: min(100cqh - var(--ea-top) - var(--ea-head), var(--ea-portrait-max));
-    --ea-last-top: calc(var(--ea-top) + 242 * var(--ea-u));
-    --ea-last-base: calc(var(--ea-top) + 406 * var(--ea-u));
+    --ea-u: min(100cqw / 1280, (100cqh - 24px) / 640);
+    --ea-slack: max(0px, 100cqh - 650 * var(--ea-u));
+    --ea-head: calc(44 * var(--ea-u));
+    --ea-top: max(8 * var(--ea-u), 100cqh - 620 * var(--ea-u) - var(--ea-head));
+    --ea-portrait-h: min(100cqh - var(--ea-top) - var(--ea-head), 600 * var(--ea-u));
+    --ea-portrait-left: max(100cqw - 1095 * var(--ea-u), 210 * var(--ea-u));
+    --ea-last-top: calc(var(--ea-top) + 215 * var(--ea-u));
+    --ea-last-base: calc(var(--ea-top) + 365 * var(--ea-u));
     position: absolute; inset: 0; display: block; container-type: size;
   }
   .ea-figure { display: contents; }
@@ -1656,12 +1656,12 @@ const BLOCK_CSS = `
   }
   .ea-name { --ea-mask-top: 0.115em; --ea-mask-bottom: 0.115em; position: static; display: block; line-height: 1; }
   .ea-name-first, .ea-name-last { position: absolute; white-space: nowrap; }
-  .ea-name-first { top: calc(var(--ea-top) - 0.136em); left: -0.039em; margin: 0; font-size: calc(272 * var(--ea-u)); }
-  .ea-name-last { top: calc(var(--ea-last-top) - 0.136em); right: -0.05em; margin: 0; font-size: calc(215 * var(--ea-u)); }
+  .ea-name-first { top: calc(var(--ea-top) - 0.136em); left: -0.039em; margin: 0; font-size: calc(238 * var(--ea-u)); }
+  .ea-name-last { top: calc(var(--ea-last-top) - 0.136em); right: -0.05em; margin: 0; font-size: calc(192 * var(--ea-u)); }
   .ea-figure::after { display: none; }
   .ea-pad {
-    position: absolute; z-index: 20; top: calc(var(--ea-last-base) - 10 * var(--ea-u));
-    right: 0; width: calc(440 * var(--ea-u)); height: auto; overflow: visible;
+    position: absolute; z-index: 20; bottom: calc(10 * var(--ea-u));
+    right: 0; width: calc(360 * var(--ea-u)); height: auto; overflow: visible;
   }
   .ea-pad-inner {
     min-height: 0; padding: 0; overflow: visible;
@@ -1673,19 +1673,20 @@ const BLOCK_CSS = `
   .ea-letter-field { min-height: 0; font-size: max(14px, 18 * var(--ea-u)); }
   .ea-envelope { width: min(100%, 330 * var(--ea-u)); }
   .ea-portrait { z-index: 2; top: calc(100% - var(--ea-portrait-h)); left: var(--ea-portrait-left); height: var(--ea-portrait-h); }
-  .ea-intro { position: absolute; z-index: 3; top: calc(var(--ea-last-top) + 44 * var(--ea-u)); left: 0; width: calc(250 * var(--ea-u)); }
-  .ea-intro-roles { gap: 0.4em 0.55em; font-size: max(10px, 11 * var(--ea-u)); letter-spacing: 0.15em; margin-bottom: calc(18 * var(--ea-u)); }
-  .ea-intro-headline { font-size: max(19px, 26 * var(--ea-u)); line-height: 1.12; margin-bottom: calc(26 * var(--ea-u)); }
-  .ea-intro-rule { width: calc(52 * var(--ea-u)); margin-bottom: calc(26 * var(--ea-u)); }
-  .ea-intro-description { max-width: calc(240 * var(--ea-u)); font-size: max(14px, 15.5 * var(--ea-u)); line-height: 1.6; text-wrap: pretty; }
-  .ea-book { position: absolute; z-index: 1; top: var(--ea-top); right: 0; width: calc(344 * var(--ea-u)); }
-  .ea-book-frame { border-radius: calc(12 * var(--ea-u)); height: calc(200 * var(--ea-u)); aspect-ratio: auto; }
+  .ea-intro { position: absolute; z-index: 3; top: calc(var(--ea-last-top) + 28 * var(--ea-u)); left: 0; width: calc(245 * var(--ea-u)); }
+  .ea-intro-roles { gap: 0.4em 0.55em; font-size: max(10px, 11 * var(--ea-u)); letter-spacing: 0.15em; margin-bottom: calc(14 * var(--ea-u)); }
+  .ea-intro-headline { font-size: max(18px, 24 * var(--ea-u)); line-height: 1.12; margin-bottom: calc(18 * var(--ea-u)); }
+  .ea-intro-rule { width: calc(48 * var(--ea-u)); margin-bottom: calc(18 * var(--ea-u)); }
+  .ea-intro-description { max-width: calc(235 * var(--ea-u)); font-size: max(13.5px, 15 * var(--ea-u)); line-height: 1.55; text-wrap: pretty; }
+  .ea-book { position: absolute; z-index: 1; top: var(--ea-top); right: 0; width: calc(312 * var(--ea-u)); }
+  .ea-book-frame { border-radius: calc(12 * var(--ea-u)); height: calc(182 * var(--ea-u)); aspect-ratio: auto; }
   .ea-book-caption { gap: calc(10 * var(--ea-u)); margin-top: calc(8 * var(--ea-u)); }
   .ea-book-label { font-size: max(12px, 14 * var(--ea-u)); }
   .ea-book-topics { font-size: max(11px, 12.5 * var(--ea-u)); }
   .ea-socials {
-    position: absolute; z-index: 3; font-size: max(13px, 13 * var(--ea-u));
-    top: max(var(--ea-last-top) + 44 * var(--ea-u) + max(305 * var(--ea-u), 280px), 100% - 78 * var(--ea-u) - 40px); left: 0;
+    position: absolute; z-index: 3; font-size: max(12.5px, 13 * var(--ea-u));
+    bottom: calc(14 * var(--ea-u));
+    left: 0;
   }
 }
 

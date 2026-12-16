@@ -1,11 +1,57 @@
 "use client";
 
 import { useState } from "react";
+import {
+  SiPython,
+  SiC,
+  SiJavascript,
+  SiTypescript,
+  SiReact,
+  SiNextdotjs,
+  SiHtml5,
+  SiCss,
+  SiTailwindcss,
+  SiFastapi,
+  SiFlask,
+  SiPostgresql,
+  SiSupabase,
+  SiGit,
+  SiGithub,
+  SiNumpy,
+  SiPandas,
+  SiScikitlearn,
+  SiJupyter,
+  SiGooglegemini,
+} from "react-icons/si";
 import { recognitions, certifications } from "@/content/recognition";
 import { skillCategories } from "@/content/skills";
 import { projects } from "@/content/projects";
 import { SignalDot } from "@/components/ui/SignalDot";
 import BlurText from "@/components/ui/blur-text";
+import { LogoLoop, type LogoItem } from "@/components/ui/logo-loop";
+
+const VERIFIED_TECH_LOGOS: LogoItem[] = [
+  { node: <SiPython />, title: "Python", ariaLabel: "Python", hoverColor: "#3776AB" },
+  { node: <SiC />, title: "C", ariaLabel: "C", hoverColor: "#A8B9CC" },
+  { node: <SiJavascript />, title: "JavaScript", ariaLabel: "JavaScript", hoverColor: "#F7DF1E" },
+  { node: <SiTypescript />, title: "TypeScript", ariaLabel: "TypeScript", hoverColor: "#3178C6" },
+  { node: <SiReact />, title: "React", ariaLabel: "React", hoverColor: "#61DAFB" },
+  { node: <SiNextdotjs />, title: "Next.js", ariaLabel: "Next.js", hoverColor: "#171713" },
+  { node: <SiHtml5 />, title: "HTML5", ariaLabel: "HTML5", hoverColor: "#E34F26" },
+  { node: <SiCss />, title: "CSS3", ariaLabel: "CSS3", hoverColor: "#1572B6" },
+  { node: <SiTailwindcss />, title: "Tailwind CSS", ariaLabel: "Tailwind CSS", hoverColor: "#06B6D4" },
+  { node: <SiFastapi />, title: "FastAPI", ariaLabel: "FastAPI", hoverColor: "#009688" },
+  { node: <SiFlask />, title: "Flask", ariaLabel: "Flask", hoverColor: "#171713" },
+  { node: <SiPostgresql />, title: "PostgreSQL", ariaLabel: "PostgreSQL", hoverColor: "#4169E1" },
+  { node: <SiSupabase />, title: "Supabase", ariaLabel: "Supabase", hoverColor: "#3ECF8E" },
+  { node: <SiGit />, title: "Git", ariaLabel: "Git", hoverColor: "#F05032" },
+  { node: <SiGithub />, title: "GitHub", ariaLabel: "GitHub", hoverColor: "#171713" },
+  { node: <SiPandas />, title: "Pandas", ariaLabel: "Pandas", hoverColor: "#150458" },
+  { node: <SiNumpy />, title: "NumPy", ariaLabel: "NumPy", hoverColor: "#013243" },
+  { node: <SiScikitlearn />, title: "Scikit-learn", ariaLabel: "Scikit-learn", hoverColor: "#F7931E" },
+  { node: <SiJupyter />, title: "Jupyter", ariaLabel: "Jupyter", hoverColor: "#F37626" },
+  { node: <SiGooglegemini />, title: "Google Gemini", ariaLabel: "Google Gemini", hoverColor: "#8E75B2" },
+];
 
 export function RecognitionSkillsSection() {
   const [selectedProjectId, setSelectedProjectId] = useState<string | null>(
@@ -166,6 +212,31 @@ export function RecognitionSkillsSection() {
                 </ul>
               </div>
             ))}
+          </div>
+
+          {/* Continuous Editorial Tech Logo Loop */}
+          <div className="mt-14 border-t border-ink/15 pt-8">
+            <p className="mb-5 font-mono text-[11px] tracking-[0.16em] uppercase text-muted">
+              TOOLS I WORK WITH
+            </p>
+            <div className="w-full overflow-hidden text-ink/60">
+              <LogoLoop
+                logos={VERIFIED_TECH_LOGOS}
+                speed={80}
+                direction="left"
+                layout="line"
+                logoHeight={32}
+                gap={52}
+                hoverSpeed={0}
+                scaleOnHover
+                fadeOut
+                fadeOutColor="#F7F5EF"
+                draggable
+                intro
+                muted={0.55}
+                ariaLabel="Technologies and tools"
+              />
+            </div>
           </div>
         </div>
       </div>

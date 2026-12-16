@@ -841,33 +841,38 @@ const BuilderNoteCrumple = () => {
   const { LETTER, MOTION } = useElias()
   const reduceMotion = useReduce()
   const started = useIntroStarted()
+  const isDesktop = useMediaQuery('(min-width: 1024px)')
   const [webglFailed, setWebglFailed] = useState(false)
+
+  const cardWidth = isDesktop ? 350 : 260
+  const cardHeight = isDesktop ? 438 : 325
+  const sceneHeight = isDesktop ? 490 : 370
 
   return (
     <m.section
       aria-label={LETTER.eyebrow || 'Builder Note'}
       className='ea-pad'
       initial={{ clipPath: 'inset(0% 0% 0% 100%)' }}
-      animate={started ? { clipPath: 'inset(-10% -10% 0% -10%)' } : undefined}
+      animate={started ? { clipPath: 'inset(-15% -15% -15% -15%)' } : undefined}
       transition={reveal(reduceMotion, MOTION.delays.pad, 1.15)}
     >
       <p className='sr-only'>{`${LETTER.greeting} ${LETTER.messages[0]}`}</p>
 
-      <div className='ea-pad-inner flex items-center justify-center'>
+      <div className='ea-pad-inner flex flex-col items-center justify-center'>
         {reduceMotion || webglFailed ? (
           <img
             src='/builder-note.svg'
             alt="Builder Note: Dear tomorrow, I don't have all the answers. I build to find them — one working system at a time."
-            className='mx-auto h-auto w-[240px] -rotate-2 shadow-xl sm:w-[270px]'
+            className='mx-auto h-auto w-[260px] -rotate-2 shadow-xl lg:w-[350px]'
           />
         ) : (
-          <div className='relative w-full max-w-[320px]'>
+          <div className='relative w-full max-w-[320px] lg:max-w-[440px]'>
             <PaperCrumple
               src='/builder-note.svg'
               alt="Builder Note: Dear tomorrow, I don't have all the answers. I build to find them — one working system at a time."
-              width={250}
-              height={312}
-              sceneHeight={340}
+              width={cardWidth}
+              height={cardHeight}
+              sceneHeight={sceneHeight}
               releaseBehavior='restore'
               crumpleAmount={0.85}
               crumpleDuration={0.55}
@@ -882,8 +887,8 @@ const BuilderNoteCrumple = () => {
               returnToOrigin
               onError={() => setWebglFailed(true)}
             />
-            <p className='pointer-events-none -mt-3 text-center font-mono text-[10px] tracking-[0.12em] uppercase text-ea-muted'>
-              hold &amp; drag to crumple
+            <p className='pointer-events-none -mt-4 text-center font-mono text-[10px] tracking-[0.12em] uppercase text-ea-ink/70'>
+              hold &amp; drag anywhere on the note to crumple
             </p>
           </div>
         )}
@@ -1264,38 +1269,33 @@ const HeroSection = () => {
       onPointerLeave={handlePointerLeave}
     >
       <AuthorInkFilters />
+      {/* Layer 1: Full-bleed GradientASCII hero background */}
+      {!prefersReduced && (
+        <div aria-hidden className='pointer-events-none absolute inset-0 z-0 h-full w-full opacity-55'>
+          <GradientASCII
+            colors={['#f97316', '#fcceaf', '#f5c29f', '#f97916']}
+            shape='horizon'
+            characters=' =+xX0S8#@'
+            cellSize={14}
+            density={composition ? 0.78 : 0.45}
+            clickEffect='burst'
+            lightMode
+            glyphOpacity={0.72}
+            gradientOpacity={0.55}
+          />
+        </div>
+      )}
       {cursorActive && <InkCursor />}
       {!prefersReduced && <InkSplash onOpen={handleSplashOpen} />}
 
       <IntroContext.Provider value={started}>
-        <HeroNavbar />
+        <div className='relative z-10'>
+          <HeroNavbar />
+        </div>
 
-        <div className='ea-wrap ea-stage'>
+        <div className='ea-wrap ea-stage relative z-10'>
           <m.div ref={canvasRef} className='ea-canvas' style={spotStyle}>
             <div className='ea-figure'>
-              {/* Localized GradientASCII atmospheric aura behind the pixel-art character */}
-              {!prefersReduced && (
-                <div
-                  aria-hidden
-                  className='pointer-events-none absolute inset-x-0 bottom-0 top-[8%] z-0 opacity-75 lg:left-[24%] lg:right-[24%]'
-                  style={{
-                    maskImage: 'radial-gradient(ellipse 68% 72% at 50% 58%, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.35) 55%, transparent 82%)',
-                    WebkitMaskImage: 'radial-gradient(ellipse 68% 72% at 50% 58%, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.35) 55%, transparent 82%)',
-                  }}
-                >
-                  <GradientASCII
-                    colors={['#f97316', '#fcceaf', '#f5c29f', '#f97916']}
-                    shape='horizon'
-                    characters=' =+xX0S8#@'
-                    cellSize={14}
-                    density={composition ? 0.78 : 0.45}
-                    clickEffect='burst'
-                    lightMode
-                    glyphOpacity={0.7}
-                    gradientOpacity={0.5}
-                  />
-                </div>
-              )}
               <div className='ea-layer ea-layer-name ea-layer-base'>
                 <h1 className='ea-name font-ea-display font-black uppercase'>
                   <span className='sr-only'>{`${NAME.first} ${NAME.last}`}</span>
@@ -1541,8 +1541,8 @@ const BLOCK_CSS = `
 .ea-name-first { font-size: 24cqw; margin-left: -0.039em; }
 .ea-name-last { align-self: flex-end; font-size: 21cqw; margin-right: -0.05em; }
 .ea-figure::after {
-  content: ''; display: block; width: 64cqw; height: 60cqw;
-  margin: 3cqw 0 0 auto; border-radius: 10px 10px 0 0; background: var(--color-ea-paper);
+  content: ''; display: block; width: 64cqw; height: 54cqw;
+  margin: 3cqw 0 0 auto; background: transparent;
 }
 .ea-portrait { position: absolute; z-index: 1; top: 9cqw; left: 2cqw; height: calc(100% - 9cqw); width: auto; max-width: none; }
 
@@ -1628,7 +1628,7 @@ const BLOCK_CSS = `
 .ea-postmark-date { font-family: var(--font-ea-mono); font-weight: 400; letter-spacing: 0.04em; }
 
 @media (min-width: 1024px) and (min-aspect-ratio: 5/4) {
-  .ea-hero { display: grid; grid-template-rows: auto 1fr; }
+  .ea-hero { display: grid; grid-template-rows: auto 1fr; min-height: max(100svh, 1060px); }
   .ea-stage { position: relative; min-height: calc(var(--ea-w) * 621 / 1600 + 40px); padding: 0; }
   .ea-canvas {
     --ea-u: max(min(100cqw / 1280, (100cqh - 40px) / 621), 100cqw / 1600);
@@ -1660,12 +1660,11 @@ const BLOCK_CSS = `
   .ea-name-last { top: calc(var(--ea-last-top) - 0.136em); right: -0.05em; margin: 0; font-size: calc(215 * var(--ea-u)); }
   .ea-figure::after { display: none; }
   .ea-pad {
-    position: absolute; z-index: 4; top: calc(var(--ea-last-base) + 16 * var(--ea-u));
-    left: calc(620 * var(--ea-u)); width: calc(100% - 620 * var(--ea-u)); height: calc(100% - var(--ea-last-base) - 16 * var(--ea-u));
+    position: absolute; z-index: 20; top: calc(var(--ea-last-base) - 10 * var(--ea-u));
+    right: 0; width: calc(440 * var(--ea-u)); height: auto; overflow: visible;
   }
   .ea-pad-inner {
-    min-height: 0;
-    padding: calc(14 * var(--ea-u)) calc(18 * var(--ea-u)) 0 max(120 * var(--ea-u), var(--ea-portrait-left) + var(--ea-portrait-h) * 640 / 800 - 620 * var(--ea-u) + 14px + 24 * var(--ea-u));
+    min-height: 0; padding: 0; overflow: visible;
   }
   .ea-letter-sheet { padding: calc(24 * var(--ea-u)) calc(26 * var(--ea-u)) calc(18 * var(--ea-u)); border-radius: 4px 4px 0 0; }
   .ea-letter-eyebrow, .ea-letter-meta { font-size: max(10px, 11 * var(--ea-u)); }

@@ -142,11 +142,21 @@ export function AboutSection() {
 
           {/* Right: Manifesto Narrative + Unboxed Margin Callouts */}
           <div data-about-reveal className="space-y-8 lg:col-span-6 lg:pt-4">
-            <p className="text-xl font-medium leading-[1.45] tracking-[-0.015em] text-ink sm:text-2xl">
-              <span className="bg-soft-green/45 px-1">
-                {siteConfig.about.lead}
-              </span>
-            </p>
+            <div className="text-xl font-medium leading-[1.45] tracking-[-0.015em] text-ink sm:text-2xl">
+              <BlurText
+                text={siteConfig.about.lead}
+                effect="blur"
+                animateBy="words"
+                direction="bottom"
+                staggerFrom="start"
+                trigger="view"
+                delay={35}
+                stepDuration={0.35}
+                blur={6}
+                distance={16}
+                loop={false}
+              />
+            </div>
 
             <div className="space-y-5 text-base leading-[1.75] text-ink-soft sm:text-lg">
               {siteConfig.about.paragraphs.map((paragraph, index) => (

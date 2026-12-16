@@ -40,7 +40,9 @@ export function ScrollProgressRail() {
   return (
     <aside
       aria-label="Section index"
-      className="fixed right-4 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-end gap-2 xl:flex"
+      className={`fixed right-4 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-end gap-2 transition-opacity duration-300 xl:flex ${
+        activeId === "top" ? "pointer-events-none opacity-0" : "opacity-100"
+      }`}
     >
       {SECTIONS.map((sec) => {
         const isActive = activeId === sec.id;

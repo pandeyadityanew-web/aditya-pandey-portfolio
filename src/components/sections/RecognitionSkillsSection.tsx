@@ -5,6 +5,7 @@ import { recognitions, certifications } from "@/content/recognition";
 import { skillCategories } from "@/content/skills";
 import { projects } from "@/content/projects";
 import { SignalDot } from "@/components/ui/SignalDot";
+import BlurText from "@/components/ui/blur-text";
 
 export function RecognitionSkillsSection() {
   const [selectedProjectId, setSelectedProjectId] = useState<string | null>(
@@ -30,10 +31,19 @@ export function RecognitionSkillsSection() {
                 id="recognition-heading"
                 className="font-sans text-4xl font-bold tracking-[-0.04em] text-ink sm:text-5xl"
               >
-                Milestones{" "}
-                <span className="font-serif text-[1.08em] font-normal italic">
-                  along the way.
-                </span>
+                <BlurText
+                  text="Milestones along the way."
+                  effect="blur"
+                  animateBy="words"
+                  direction="bottom"
+                  staggerFrom="start"
+                  trigger="view"
+                  delay={75}
+                  stepDuration={0.35}
+                  blur={8}
+                  distance={22}
+                  loop={false}
+                />
               </h2>
             </div>
             <p className="font-hand text-2xl text-signal">

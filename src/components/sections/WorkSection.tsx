@@ -10,7 +10,7 @@ import {
   prefersReducedMotion,
 } from "@/lib/animations/gsap";
 import { SignalDot } from "@/components/ui/SignalDot";
-import { EditorialReveal } from "@/components/ui/EditorialReveal";
+import BlurText from "@/components/ui/blur-text";
 import { ProjectFloatingPreview } from "@/components/projects/ProjectFloatingPreview";
 import { ProjectDetailModal } from "@/components/projects/ProjectDetailModal";
 import { SahayIdVisual } from "@/components/projects/SahayIdVisual";
@@ -89,25 +89,41 @@ export function WorkSection() {
               <SignalDot live size="sm" />
               <span>03 // SELECTED WORK</span>
             </p>
-            <EditorialReveal>
-              <h2
-                id="work-heading"
-                className="font-sans text-4xl font-bold tracking-[-0.04em] text-ink sm:text-6xl"
-              >
-                Systems{" "}
-                <span className="font-serif text-[1.08em] font-normal italic">
-                  built
-                </span>{" "}
-                to explore.
-              </h2>
-            </EditorialReveal>
+            <h2
+              id="work-heading"
+              className="font-sans text-4xl font-bold tracking-[-0.04em] text-ink sm:text-6xl"
+            >
+              <BlurText
+                text="Systems built to explore."
+                effect="blur"
+                animateBy="words"
+                direction="bottom"
+                staggerFrom="start"
+                trigger="view"
+                delay={75}
+                stepDuration={0.35}
+                blur={8}
+                distance={22}
+                loop={false}
+              />
+            </h2>
           </div>
 
           <div className="max-w-sm space-y-1">
-            <p className="text-sm leading-relaxed text-ink-soft">
-              Hover or focus a row to preview; click any project to open the
-              full interactive case study.
-            </p>
+            <BlurText
+              text="Hover or focus a row to preview; click any project to open the full interactive case study."
+              effect="blur"
+              animateBy="words"
+              direction="bottom"
+              staggerFrom="start"
+              trigger="view"
+              delay={45}
+              stepDuration={0.35}
+              blur={8}
+              distance={22}
+              loop={false}
+              className="text-sm leading-relaxed text-ink-soft"
+            />
             <p className="font-mono text-[10px] tracking-[0.14em] uppercase text-muted">
               03 INDEXED SYSTEMS · CONCEPTUAL PREVIEWS
             </p>

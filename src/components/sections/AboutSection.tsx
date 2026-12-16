@@ -6,7 +6,7 @@ import { getGsap, prefersReducedMotion } from "@/lib/animations/gsap";
 import { SignalDot } from "@/components/ui/SignalDot";
 import { SketchArrow } from "@/components/ui/SketchAnnotation";
 import { PixelBuilderSprite } from "@/components/ui/PixelBuilderSprite";
-import { EditorialReveal } from "@/components/ui/EditorialReveal";
+import BlurText from "@/components/ui/blur-text";
 import { ScrambleText } from "@/components/ui/ScrambleText";
 
 export function AboutSection() {
@@ -78,20 +78,24 @@ export function AboutSection() {
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10">
           {/* Left: Oversized Manifesto Headline + Handwritten Doodles */}
           <div data-about-reveal className="lg:col-span-6">
-            <EditorialReveal>
-              <h2
-                id="about-heading"
-                className="font-sans text-4xl font-bold leading-[0.98] tracking-[-0.04em] text-ink sm:text-6xl"
-              >
-                Still curious.
-                <span className="mt-1 block">
-                  <span className="bg-pale-yellow px-2 font-serif text-[1.08em] font-normal italic">
-                    Always
-                  </span>{" "}
-                  building.
-                </span>
-              </h2>
-            </EditorialReveal>
+            <h2
+              id="about-heading"
+              className="font-sans text-4xl font-bold leading-[0.98] tracking-[-0.04em] text-ink sm:text-6xl"
+            >
+              <BlurText
+                text="Still curious. Always building."
+                effect="blur"
+                animateBy="words"
+                direction="bottom"
+                staggerFrom="start"
+                trigger="view"
+                delay={75}
+                stepDuration={0.35}
+                blur={8}
+                distance={22}
+                loop={false}
+              />
+            </h2>
 
             <div className="mt-6 flex items-center gap-4">
               <PixelBuilderSprite

@@ -2,6 +2,7 @@ import { ArrowUpRight, Mail, MessageCircle, Phone } from "lucide-react";
 import { siteConfig } from "@/content/site";
 import { SignalDot } from "@/components/ui/SignalDot";
 import { SketchArrow } from "@/components/ui/SketchAnnotation";
+import BlurText from "@/components/ui/blur-text";
 
 export function Footer() {
   return (
@@ -18,10 +19,19 @@ export function Footer() {
             </div>
 
             <h2 className="font-sans text-4xl font-bold leading-[0.98] tracking-[-0.04em] text-paper sm:text-6xl lg:text-7xl">
-              Got an interesting problem?{" "}
-              <span className="block font-serif text-[1.06em] font-normal italic text-pale-yellow">
-                Let&apos;s build.
-              </span>
+              <BlurText
+                text="Got an interesting problem? Let's build."
+                effect="blur"
+                animateBy="words"
+                direction="bottom"
+                staggerFrom="start"
+                trigger="view"
+                delay={75}
+                stepDuration={0.35}
+                blur={8}
+                distance={22}
+                loop={false}
+              />
             </h2>
 
             <div className="mt-6 flex items-center gap-3">

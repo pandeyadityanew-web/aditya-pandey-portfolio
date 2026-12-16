@@ -2,9 +2,22 @@
 
 import { createContext, Fragment, useCallback, useContext, useEffect, useId, useRef, useState, useSyncExternalStore } from 'react'
 import type { PointerEvent as ReactPointerEvent, SVGProps } from 'react'
+import dynamic from 'next/dynamic'
 import { animate, AnimatePresence, domAnimation, LazyMotion, m, useMotionTemplate, useMotionValue, useReducedMotion, useSpring, useTransform } from 'motion/react'
 import type { MotionStyle, Transition } from 'motion/react'
 import { ArrowRightIcon, ArrowUpRightIcon } from 'lucide-react'
+import GradientASCII from '@/components/ui/gradient-ascii'
+
+const PaperCrumple = dynamic(() => import('@/components/ui/paper-crumple'), {
+  ssr: false,
+  loading: () => (
+    <img
+      src='/builder-note.svg'
+      alt="Builder Note: Dear tomorrow, I don't have all the answers. I build to find them — one working system at a time."
+      className='mx-auto h-auto w-[240px] -rotate-2 shadow-lg sm:w-[270px]'
+    />
+  ),
+})
 
 const cn = (...classes: Array<string | false | null | undefined>) => classes.filter(Boolean).join(' ')
 
@@ -824,59 +837,15 @@ const Envelope = ({ date }: { date: string }) => {
   )
 }
 
-const TomorrowLetter = () => {
+const BuilderNoteCrumple = () => {
   const { LETTER, MOTION } = useElias()
-  const [index, setIndex] = useState(0)
-  const [typed, setTyped] = useState(0)
-  const [stage, setStage] = useState<Stage>('typing')
-  const waitedRef = useRef({ step: '', ms: 0 })
   const reduceMotion = useReduce()
   const started = useIntroStarted()
-  const onScreen = useHeroOnScreen()
-  const timing = MOTION.letter
-  const message = LETTER.messages[index]
-  const shown = reduceMotion ? message : message.slice(0, typed)
-  const finished = shown.length === message.length
-  const swap = reduceMotion ? { duration: 0 } : { duration: 0.75, ease: EASE }
-
-  useEffect(() => {
-    if (!started || reduceMotion || !onScreen) return
-    let delay: number
-    let step: () => void
-
-    if (stage === 'typing' && typed < message.length) {
-      const previous = message[typed - 1] ?? ''
-      delay = timing.perCharacter + (/[,.]/.test(previous) ? timing.pauseAfterPunctuation : 0)
-      step = () => setTyped(count => count + 1)
-    } else if (stage === 'typing') {
-      delay = timing.beforeSeal
-      step = () => setStage('pressing')
-    } else if (stage === 'pressing') {
-      delay = timing.press
-      step = () => setStage('sealing')
-    } else {
-      delay = timing.sealHold
-      step = () => {
-        setIndex(current => (current + 1) % LETTER.messages.length)
-        setTyped(0)
-        setStage('typing')
-      }
-    }
-
-    const key = `${index}:${stage}:${typed}`
-    const waited = waitedRef.current.step === key ? waitedRef.current.ms : 0
-    const begun = performance.now() - waited
-    const timer = window.setTimeout(step, Math.max(0, delay * 1000 - waited))
-
-    return () => {
-      waitedRef.current = { step: key, ms: performance.now() - begun }
-      window.clearTimeout(timer)
-    }
-  }, [started, reduceMotion, onScreen, index, stage, typed, message, timing])
+  const [webglFailed, setWebglFailed] = useState(false)
 
   return (
     <m.section
-      aria-label={LETTER.eyebrow}
+      aria-label={LETTER.eyebrow || 'Builder Note'}
       className='ea-pad'
       initial={{ clipPath: 'inset(0% 0% 0% 100%)' }}
       animate={started ? { clipPath: 'inset(-10% -10% 0% -10%)' } : undefined}
@@ -884,46 +853,40 @@ const TomorrowLetter = () => {
     >
       <p className='sr-only'>{`${LETTER.greeting} ${LETTER.messages[0]}`}</p>
 
-      <div aria-hidden className='ea-pad-inner'>
-        <AnimatePresence mode='wait' initial={false}>
-          {stage !== 'sealing' ? (
-            <m.div
-              key={`sheet-${index}`}
-              className='ea-letter-sheet'
-              initial={{ opacity: 0, transform: 'translateY(28px) rotate(-1.4deg)' }}
-              animate={{ opacity: 1, transform: 'translateY(0px) rotate(-1.4deg)' }}
-              exit={{ opacity: 0, transform: 'translateY(40px) scale(0.94) rotate(-1.4deg)' }}
-              transition={swap}
-            >
-              <p className='ea-letter-eyebrow'>{LETTER.eyebrow}</p>
-              <span className={cn('ea-letter-stamp', finished && 'is-ready', stage === 'pressing' && 'is-pressed')}>
-                {LETTER.stamp}
-              </span>
-              <p className='ea-letter-greeting'>{LETTER.greeting}</p>
-              <p className='ea-letter-field ea-letter-read'>
-                {shown}
-                {stage === 'typing' && !reduceMotion && <span className='ea-letter-caret' />}
-              </p>
-              <p className='ea-letter-meta'>
-                {LETTER.counter} {pad(index + 1)} / {pad(LETTER.messages.length)}
-              </p>
-            </m.div>
-          ) : (
-            <m.div
-              key={`envelope-${index}`}
-              className='ea-letter-envelope-view'
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0, x: '70%', rotate: 8 }}
-              transition={reduceMotion ? { duration: 0 } : { duration: 0.9, ease: [0.6, 0, 0.35, 1] }}
-            >
-              <p className='ea-letter-eyebrow'>
-                {LETTER.sealing} · {tomorrowLabel()}
-              </p>
-              <Envelope date={tomorrowLabel()} />
-            </m.div>
-          )}
-        </AnimatePresence>
+      <div className='ea-pad-inner flex items-center justify-center'>
+        {reduceMotion || webglFailed ? (
+          <img
+            src='/builder-note.svg'
+            alt="Builder Note: Dear tomorrow, I don't have all the answers. I build to find them — one working system at a time."
+            className='mx-auto h-auto w-[240px] -rotate-2 shadow-xl sm:w-[270px]'
+          />
+        ) : (
+          <div className='relative w-full max-w-[320px]'>
+            <PaperCrumple
+              src='/builder-note.svg'
+              alt="Builder Note: Dear tomorrow, I don't have all the answers. I build to find them — one working system at a time."
+              width={250}
+              height={312}
+              sceneHeight={340}
+              releaseBehavior='restore'
+              crumpleAmount={0.85}
+              crumpleDuration={0.55}
+              releaseDuration={0.45}
+              foldCount={6}
+              foldSharpness={0.6}
+              wrinkleDepth={0.65}
+              paperColor='#F0E8C9'
+              paperTexture={0.08}
+              rotation={-2}
+              draggable
+              returnToOrigin
+              onError={() => setWebglFailed(true)}
+            />
+            <p className='pointer-events-none -mt-3 text-center font-mono text-[10px] tracking-[0.12em] uppercase text-ea-muted'>
+              hold &amp; drag to crumple
+            </p>
+          </div>
+        )}
       </div>
     </m.section>
   )
@@ -1310,6 +1273,29 @@ const HeroSection = () => {
         <div className='ea-wrap ea-stage'>
           <m.div ref={canvasRef} className='ea-canvas' style={spotStyle}>
             <div className='ea-figure'>
+              {/* Localized GradientASCII atmospheric aura behind the pixel-art character */}
+              {!prefersReduced && (
+                <div
+                  aria-hidden
+                  className='pointer-events-none absolute inset-x-0 bottom-0 top-[8%] z-0 opacity-75 lg:left-[24%] lg:right-[24%]'
+                  style={{
+                    maskImage: 'radial-gradient(ellipse 68% 72% at 50% 58%, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.35) 55%, transparent 82%)',
+                    WebkitMaskImage: 'radial-gradient(ellipse 68% 72% at 50% 58%, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.35) 55%, transparent 82%)',
+                  }}
+                >
+                  <GradientASCII
+                    colors={['#f97316', '#fcceaf', '#f5c29f', '#f97916']}
+                    shape='horizon'
+                    characters=' =+xX0S8#@'
+                    cellSize={14}
+                    density={composition ? 0.78 : 0.45}
+                    clickEffect='burst'
+                    lightMode
+                    glyphOpacity={0.7}
+                    gradientOpacity={0.5}
+                  />
+                </div>
+              )}
               <div className='ea-layer ea-layer-name ea-layer-base'>
                 <h1 className='ea-name font-ea-display font-black uppercase'>
                   <span className='sr-only'>{`${NAME.first} ${NAME.last}`}</span>
@@ -1370,7 +1356,7 @@ const HeroSection = () => {
 
             <AuthorIntro />
             <OnScreenContext.Provider value={onScreen}>
-              {letter.messages.length > 0 && <TomorrowLetter />}
+              {letter.messages.length > 0 && <BuilderNoteCrumple />}
               {BOOKS.length > 0 && <FeaturedBook />}
             </OnScreenContext.Provider>
             <SocialLinks />
@@ -1674,7 +1660,7 @@ const BLOCK_CSS = `
   .ea-name-last { top: calc(var(--ea-last-top) - 0.136em); right: -0.05em; margin: 0; font-size: calc(215 * var(--ea-u)); }
   .ea-figure::after { display: none; }
   .ea-pad {
-    position: absolute; z-index: 1; top: calc(var(--ea-last-base) + 16 * var(--ea-u));
+    position: absolute; z-index: 4; top: calc(var(--ea-last-base) + 16 * var(--ea-u));
     left: calc(620 * var(--ea-u)); width: calc(100% - 620 * var(--ea-u)); height: calc(100% - var(--ea-last-base) - 16 * var(--ea-u));
   }
   .ea-pad-inner {

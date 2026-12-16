@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { experienceEntries } from "@/content/experience";
 import { getGsap, prefersReducedMotion } from "@/lib/animations/gsap";
 import { SignalDot } from "@/components/ui/SignalDot";
+import BlurText from "@/components/ui/blur-text";
 
 export function ExperienceSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -52,10 +53,19 @@ export function ExperienceSection() {
               id="experience-heading"
               className="font-sans text-4xl font-bold tracking-[-0.04em] text-ink sm:text-5xl"
             >
-              Where I&apos;ve{" "}
-              <span className="font-serif text-[1.08em] font-normal italic">
-                contributed.
-              </span>
+              <BlurText
+                text="Where I've contributed."
+                effect="blur"
+                animateBy="words"
+                direction="bottom"
+                staggerFrom="start"
+                trigger="view"
+                delay={75}
+                stepDuration={0.35}
+                blur={8}
+                distance={22}
+                loop={false}
+              />
             </h2>
           </div>
           <p className="font-hand text-2xl text-signal">

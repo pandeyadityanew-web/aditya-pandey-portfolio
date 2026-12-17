@@ -50,20 +50,20 @@ export function PixelTrailOverlay() {
       className="pointer-events-none fixed inset-0 z-[70] overflow-hidden"
     >
       <PixelTrail
-        gridSize={52}
-        trailSize={0.075}
-        maxAge={420}
-        interpolate={5}
+        gridSize={56}
+        trailSize={0.025}
+        maxAge={300}
+        interpolate={2.3}
         color="#ff6f0b"
         trailColor="#fda568"
         shape="square"
-        gap={0.14}
+        gap={0.12}
         decay="fade"
         flow={0}
         gravity={0}
         sparkle={0}
-        shine={0.35}
-        glow={0.32}
+        shine={0.45}
+        glow={0.18}
         clickBurst={false}
         gooeyFilter={false}
       />

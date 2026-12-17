@@ -26,7 +26,19 @@ export function SmoothScroll() {
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
 
+    const handleLenisLock = (event: Event) => {
+      const locked = (event as CustomEvent<boolean>).detail;
+      if (locked) {
+        lenis.stop();
+      } else {
+        lenis.start();
+      }
+    };
+
+    window.addEventListener("lenis:lock", handleLenisLock);
+
     return () => {
+      window.removeEventListener("lenis:lock", handleLenisLock);
       gsap.ticker.remove(tick);
       lenis.destroy();
     };

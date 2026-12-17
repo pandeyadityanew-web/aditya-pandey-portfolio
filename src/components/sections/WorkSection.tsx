@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, FolderGit2 } from "lucide-react";
 import { projects, type ProjectChapter } from "@/content/projects";
 import {
   EASE,
@@ -208,6 +208,35 @@ export function WorkSection() {
                     </span>
                   </button>
 
+                  {/* Direct External Project Links (Desktop & Keyboard Accessible) */}
+                  <div className="mt-4 flex flex-wrap items-center gap-4">
+                    {project.liveUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onMouseEnter={() => setActiveId(project.id)}
+                        onFocus={() => setActiveId(project.id)}
+                        className="inline-flex min-h-[36px] items-center gap-1.5 border border-ink bg-ink px-3.5 py-1.5 font-mono text-[11px] font-medium tracking-[0.08em] uppercase text-paper transition-colors hover:border-signal hover:bg-signal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+                      >
+                        <span>Live Demo</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+                    )}
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onMouseEnter={() => setActiveId(project.id)}
+                      onFocus={() => setActiveId(project.id)}
+                      className="inline-flex min-h-[36px] items-center gap-1.5 border border-ink/25 px-3.5 py-1.5 font-mono text-[11px] tracking-[0.08em] uppercase text-ink transition-colors hover:border-signal hover:text-signal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+                    >
+                      <FolderGit2 className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>GitHub</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                  </div>
+
                   {/* Mobile/Tablet Tap-to-Expand Preview + Full Case Study Trigger */}
                   {isMobileExpanded && (
                     <div className="mt-6 space-y-5 border-t border-ink/10 pt-5 lg:hidden">
@@ -223,14 +252,16 @@ export function WorkSection() {
                       )}
                       {project.id === "carbonwise-ai" && <CarbonWiseVisual />}
 
-                      <button
-                        type="button"
-                        onClick={() => setModalProject(project)}
-                        className="inline-flex min-h-[44px] items-center gap-2 bg-ink px-5 py-2 font-mono text-xs font-medium uppercase text-paper transition-colors hover:bg-signal"
-                      >
-                        <span>Open Full Case Study</span>
-                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                      </button>
+                      <div className="flex flex-wrap items-center gap-3">
+                        <button
+                          type="button"
+                          onClick={() => setModalProject(project)}
+                          className="inline-flex min-h-[44px] items-center gap-2 bg-ink px-5 py-2 font-mono text-xs font-medium uppercase text-paper transition-colors hover:bg-signal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+                        >
+                          <span>Open Full Case Study</span>
+                          <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                        </button>
+                      </div>
                     </div>
                   )}
                 </div>

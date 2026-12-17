@@ -172,8 +172,8 @@ export function ProjectFloatingPreview({
         <div className="w-[340px] border border-ink bg-paper p-2 editorial-shadow xl:w-[390px]">
           <PreviewArtwork projectId={project.id} />
           <div className="mt-1.5 flex items-center justify-between px-1 font-mono text-[9px] tracking-[0.12em] uppercase text-muted">
-            <span>CONCEPTUAL PREVIEW</span>
-            <span className="text-signal">CLICK TO OPEN ↗</span>
+            <span>{project.liveUrl ? "LIVE DEMO · GITHUB" : "CONCEPTUAL PREVIEW"}</span>
+            <span className="text-signal">OPEN CASE STUDY ↗</span>
           </div>
         </div>
       )}

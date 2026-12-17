@@ -48,7 +48,7 @@ export const projects: ProjectChapter[] = [
       "JavaScript",
     ],
     githubUrl: "https://github.com/pandeyadityanew-web/SahayID",
-    liveUrl: null,
+    liveUrl: "https://sahayid.vercel.app/",
     note: "QR contains a secure routing/token mechanism, not raw medical data. Document storage / Medical Vault is planned, not yet implemented.",
   },
   {
@@ -83,7 +83,7 @@ export const projects: ProjectChapter[] = [
       "Google Gemini",
     ],
     githubUrl: "https://github.com/pandeyadityanew-web/StadiumMind",
-    liveUrl: null,
+    liveUrl: "https://stadium-mind-ruby.vercel.app/",
     note: "Demonstration scenarios & simulated telemetry only — not deployed on live stadium infrastructure.",
   },
   {
@@ -116,7 +116,7 @@ export const projects: ProjectChapter[] = [
       "localStorage",
     ],
     githubUrl: "https://github.com/pandeyadityanew-web/carbonwise-ai",
-    liveUrl: null,
+    liveUrl: "https://carbonwise-ai-psi.vercel.app/",
     note: "Verified against repository: lightweight vanilla PWA with rule-based Smart Coach and illustrative benchmark/simulation models.",
   },
 ];

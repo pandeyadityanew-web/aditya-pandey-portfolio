@@ -83,8 +83,7 @@ export function BuilderJourney() {
   const sectionRef = useRef<HTMLElement>(null);
   const readoutRef = useRef<HTMLDivElement>(null);
   const activePathRef = useRef<SVGPathElement>(null);
-  const trackDotRef = useRef<HTMLDivElement>(null);
-  const trackFillRef = useRef<HTMLDivElement>(null);
+  const curveTipRef = useRef<SVGCircleElement>(null);
   const scrollTriggerRef = useRef<ScrollTriggerType | null>(null);
   const activeIdxRef = useRef(0);
   const [activeIdx, setActiveIdx] = useState(0); // Default: 01 EXPLORE
@@ -121,6 +120,11 @@ export function BuilderJourney() {
 
         if (activePathRef.current) {
           gsap.set(activePathRef.current, { strokeDashoffset: 1200 });
+          const startPt = activePathRef.current.getPointAtLength(0);
+          if (curveTipRef.current) {
+            curveTipRef.current.setAttribute("cx", String(startPt.x));
+            curveTipRef.current.setAttribute("cy", String(startPt.y));
+          }
         }
 
         const st = ScrollTrigger.create({
@@ -139,15 +143,18 @@ export function BuilderJourney() {
             );
 
             if (activePathRef.current) {
+              const totalLen = activePathRef.current.getTotalLength() || 1200;
+              activePathRef.current.style.strokeDasharray = String(totalLen);
               activePathRef.current.style.strokeDashoffset = String(
-                1200 * (1 - p)
+                totalLen * (1 - p)
               );
-            }
-            if (trackDotRef.current) {
-              trackDotRef.current.style.left = `${8 + p * 84}%`;
-            }
-            if (trackFillRef.current) {
-              trackFillRef.current.style.width = `${p * 100}%`;
+              if (curveTipRef.current) {
+                const pt = activePathRef.current.getPointAtLength(
+                  Math.max(0, Math.min(totalLen, p * totalLen))
+                );
+                curveTipRef.current.setAttribute("cx", String(pt.x));
+                curveTipRef.current.setAttribute("cy", String(pt.y));
+              }
             }
 
             if (nextIdx !== activeIdxRef.current) {
@@ -278,22 +285,39 @@ export function BuilderJourney() {
             viewBox="0 0 1000 180"
             fill="none"
             preserveAspectRatio="none"
-            className="pointer-events-none hidden h-44 w-full lg:block"
+            className="pointer-events-none hidden h-44 w-full overflow-visible lg:block"
           >
+            <defs>
+              <filter
+                id="journey-curve-glow"
+                x="-10%"
+                y="-40%"
+                width="120%"
+                height="180%"
+              >
+                <feGaussianBlur stdDeviation="4" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
             <path
               data-journey-path
               d="M 40 120 C 160 120, 190 30, 290 30 C 390 30, 410 135, 500 135 C 590 135, 620 35, 710 35 C 810 35, 840 115, 960 115"
-              stroke="#F0E8C9"
-              strokeOpacity="0.28"
+              stroke="#88867D"
+              strokeOpacity="0.38"
               strokeWidth="2"
               strokeDasharray="6 6"
             />
             <path
               ref={activePathRef}
               d="M 40 120 C 160 120, 190 30, 290 30 C 390 30, 410 135, 500 135 C 590 135, 620 35, 710 35 C 810 35, 840 115, 960 115"
-              stroke="#FF4B1F"
-              strokeOpacity="0.85"
-              strokeWidth="2.5"
+              stroke="#FF5A2B"
+              strokeOpacity="0.98"
+              strokeWidth="3"
+              strokeLinecap="round"
+              filter="url(#journey-curve-glow)"
               strokeDasharray="1200"
               strokeDashoffset={
                 isPinnedMode
@@ -304,6 +328,16 @@ export function BuilderJourney() {
                 isPinnedMode ? "" : "transition-all duration-500 ease-out"
               }
             />
+            {isPinnedMode && (
+              <circle
+                ref={curveTipRef}
+                cx="40"
+                cy="120"
+                r="5"
+                fill="#FFB399"
+                filter="url(#journey-curve-glow)"
+              />
+            )}
           </svg>
 
           {/* Waypoint Nodes (Zero rectangular cards) */}
@@ -364,29 +398,6 @@ export function BuilderJourney() {
               );
             })}
           </div>
-        </div>
-
-        {/* Travelling Character Indicator Track (Desktop) */}
-        <div
-          aria-hidden="true"
-          className="relative mt-8 hidden h-2 w-full bg-paper/10 lg:block"
-        >
-          <div
-            ref={trackFillRef}
-            className="h-full bg-signal/40"
-            style={{
-              width: isPinnedMode
-                ? undefined
-                : `${((activeIdx + 1) / STAGES.length) * 100}%`,
-            }}
-          />
-          <div
-            ref={trackDotRef}
-            className={`absolute top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-signal ring-4 ring-signal/25 ${
-              isPinnedMode ? "" : "transition-all duration-500 ease-out"
-            }`}
-            style={{ left: `${activeStage.xPercent}%` }}
-          />
         </div>
 
         {/* Open Negative-Space Editorial Readout with Evolving Character */}

@@ -1265,7 +1265,7 @@ const HeroSection = () => {
       ref={sectionRef}
       id='top'
       aria-label={`${NAME.first} ${NAME.last}`}
-      className={cn('ea-hero bg-ea-page text-ea-ink font-ea-sans relative', cursorActive && 'ea-has-cursor')}
+      className='ea-hero bg-ea-page text-ea-ink font-ea-sans relative'
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
     >

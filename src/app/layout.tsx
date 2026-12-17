@@ -9,7 +9,7 @@ import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
-import { CustomCursor } from "@/components/ui/CustomCursor";
+import { PixelTrailOverlay } from "@/components/ui/PixelTrailOverlay";
 import { ScrollProgressRail } from "@/components/ui/ScrollProgressRail";
 
 const interTight = Inter_Tight({
@@ -64,7 +64,7 @@ export default function RootLayout({
           Skip to main content
         </a>
         <SmoothScroll />
-        <CustomCursor />
+        <PixelTrailOverlay />
         <ScrollProgressRail />
         <Navbar />
         <main id="main-content" className="flex-1">

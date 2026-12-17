@@ -5,28 +5,28 @@
   <line x1="64" y1="126" x2="940" y2="126" stroke="#171713" stroke-opacity="0.06" stroke-width="1.5"/>
 
   <!-- Eyebrow: BUILDER NOTE -->
-  <text x="64" y="84" fill="#88867D" font-family="'Geist Mono', ui-monospace, 'Courier New', monospace" font-size="22" font-weight="600" letter-spacing="6">BUILDER NOTE</text>
+  <text x="64" y="84" fill="#88867D" font-family="'Geist Mono', ui-monospace, 'Courier New', monospace" font-size="24" font-weight="600" letter-spacing="6">BUILDER NOTE</text>
 
   <!-- Circular Orange SHIPPED Stamp -->
   <g transform="translate(1062, 118) rotate(10)">
-    <circle cx="0" cy="0" r="76" stroke="#FF4B1F" stroke-width="4.5" fill="none"/>
-    <circle cx="0" cy="0" r="66" stroke="#FF4B1F" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="4 4" fill="none"/>
-    <text x="0" y="7" text-anchor="middle" fill="#FF4B1F" font-family="'Inter Tight', ui-sans-serif, system-ui, sans-serif" font-size="20" font-weight="700" letter-spacing="4">SHIPPED</text>
+    <circle cx="0" cy="0" r="78" stroke="#FF4B1F" stroke-width="4.5" fill="none"/>
+    <circle cx="0" cy="0" r="68" stroke="#FF4B1F" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="4 4" fill="none"/>
+    <text x="0" y="7" text-anchor="middle" fill="#FF4B1F" font-family="'Inter Tight', ui-sans-serif, system-ui, sans-serif" font-size="21" font-weight="700" letter-spacing="4">SHIPPED</text>
   </g>
 
   <!-- Greeting -->
-  <text x="64" y="206" fill="#171713" font-family="'Geist Mono', ui-monospace, 'Courier New', monospace" font-size="34" font-weight="500">Dear tomorrow,</text>
+  <text x="64" y="206" fill="#171713" font-family="'Geist Mono', ui-monospace, 'Courier New', monospace" font-size="38" font-weight="500">Dear tomorrow,</text>
 
-  <!-- Body Copy (Exact wording preserved, laid out across 2:1 landscape sheet) -->
-  <text x="64" y="286" fill="#171713" font-family="'Geist Mono', ui-monospace, 'Courier New', monospace" font-size="31" font-weight="400">
+  <!-- Body Copy (Exact wording preserved, enlarged for readability) -->
+  <text x="64" y="290" fill="#171713" font-family="'Geist Mono', ui-monospace, 'Courier New', monospace" font-size="35" font-weight="400">
     <tspan x="64" dy="0">I don't have all the answers. I build to find</tspan>
-    <tspan x="64" dy="54">them — one working system at a time.</tspan>
+    <tspan x="64" dy="58">them — one working system at a time.</tspan>
   </text>
 
   <!-- Orange Typewriter Caret -->
-  <rect x="758" y="312" width="16" height="34" fill="#FF4B1F"/>
+  <rect x="852" y="318" width="17" height="36" fill="#FF4B1F"/>
 
   <!-- Bottom Counter -->
-  <line x1="64" y1="494" x2="1136" y2="494" stroke="#171713" stroke-opacity="0.1" stroke-width="2"/>
-  <text x="64" y="544" fill="#88867D" font-family="'Geist Mono', ui-monospace, 'Courier New', monospace" font-size="22" font-weight="500" letter-spacing="5">NOTE 01 / 03</text>
+  <line x1="64" y1="492" x2="1136" y2="492" stroke="#171713" stroke-opacity="0.1" stroke-width="2"/>
+  <text x="64" y="544" fill="#88867D" font-family="'Geist Mono', ui-monospace, 'Courier New', monospace" font-size="24" font-weight="500" letter-spacing="5">NOTE 01 / 03</text>
 </svg>

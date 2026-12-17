@@ -845,9 +845,9 @@ const BuilderNoteCrumple = () => {
   const isTallDesktop = useMediaQuery('(min-width: 1024px) and (min-height: 840px)')
   const [webglFailed, setWebglFailed] = useState(false)
 
-  const cardWidth = isTallDesktop ? 420 : isDesktop ? 340 : 320
-  const cardHeight = isTallDesktop ? 210 : isDesktop ? 170 : 160
-  const sceneHeight = isTallDesktop ? 250 : isDesktop ? 205 : 195
+  const cardWidth = isTallDesktop ? 510 : isDesktop ? 408 : 340
+  const cardHeight = isTallDesktop ? 255 : isDesktop ? 204 : 170
+  const sceneHeight = isTallDesktop ? 292 : isDesktop ? 236 : 210
 
   return (
     <m.section
@@ -864,10 +864,10 @@ const BuilderNoteCrumple = () => {
           <img
             src='/builder-note.svg'
             alt="Builder Note: Dear tomorrow, I don't have all the answers. I build to find them — one working system at a time."
-            className='mx-auto h-auto w-[320px] -rotate-2 shadow-xl sm:w-[360px] lg:w-[420px]'
+            className='mx-auto h-auto w-[340px] -rotate-2 shadow-xl sm:w-[408px] lg:w-[510px]'
           />
         ) : (
-          <div className='relative w-full max-w-[340px] lg:max-w-[460px]'>
+          <div className='relative w-full max-w-[360px] sm:max-w-[440px] lg:max-w-[540px]'>
             <PaperCrumple
               src='/builder-note.svg'
               alt="Builder Note: Dear tomorrow, I don't have all the answers. I build to find them — one working system at a time."
@@ -1661,7 +1661,7 @@ const BLOCK_CSS = `
   .ea-figure::after { display: none; }
   .ea-pad {
     position: absolute; z-index: 20; bottom: calc(10 * var(--ea-u));
-    right: 0; width: calc(440 * var(--ea-u)); height: auto; overflow: visible;
+    right: 0; width: calc(520 * var(--ea-u)); height: auto; overflow: visible;
   }
   .ea-pad-inner {
     min-height: 0; padding: 0; overflow: visible;

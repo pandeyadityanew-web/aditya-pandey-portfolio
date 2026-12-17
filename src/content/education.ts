@@ -19,10 +19,11 @@ export const educationEntries: EducationEntry[] = [
     credential: "B.Tech — Artificial Intelligence & Machine Learning",
     period: "2024–2028",
     semesters: [
-      { semester: "Semester I", gpa: "9.09" },
-      { semester: "Semester II", gpa: "9.48" },
-      { semester: "Semester III", gpa: "9.27" },
-      { semester: "Semester IV", gpa: "9.41" },
+      { semester: "Semester 1", gpa: "9.09" },
+      { semester: "Semester 2", gpa: "9.48" },
+      { semester: "Semester 3", gpa: "9.27" },
+      { semester: "Semester 4", gpa: "9.41" },
+      { semester: "Semester 5", gpa: "8.82" },
     ],
   },
   {

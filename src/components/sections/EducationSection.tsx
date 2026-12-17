@@ -40,7 +40,7 @@ export function EducationSection() {
             </h2>
           </div>
           <p className="font-hand text-2xl text-ink/75">
-            semester-by-semester record
+            semester-wise SGPAs
           </p>
         </div>
 
@@ -57,7 +57,7 @@ export function EducationSection() {
           </div>
 
           {btech.semesters && (
-            <div className="grid grid-cols-2 gap-6 sm:grid-cols-4 lg:col-span-7">
+            <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 md:grid-cols-5 lg:col-span-7">
               {btech.semesters.map((sem) => (
                 <div key={sem.semester} className="border-l-2 border-ink/25 pl-4">
                   <p className="font-mono text-[10px] tracking-[0.12em] uppercase text-muted">
@@ -65,6 +65,9 @@ export function EducationSection() {
                   </p>
                   <p className="mt-1 font-sans text-4xl font-bold tracking-tight text-ink tabular-nums">
                     {sem.gpa}
+                  </p>
+                  <p className="mt-0.5 font-mono text-[9px] tracking-[0.14em] uppercase text-ink/55">
+                    SGPA
                   </p>
                 </div>
               ))}

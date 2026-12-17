@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import type { ScrollTrigger as ScrollTriggerType } from "gsap/ScrollTrigger";
 import {
   EASE,
   TIMING,
@@ -81,50 +82,139 @@ const STAGES: JourneyStage[] = [
 export function BuilderJourney() {
   const sectionRef = useRef<HTMLElement>(null);
   const readoutRef = useRef<HTMLDivElement>(null);
-  const [activeIdx, setActiveIdx] = useState(2); // Default: 03 BUILD
+  const activePathRef = useRef<SVGPathElement>(null);
+  const trackDotRef = useRef<HTMLDivElement>(null);
+  const trackFillRef = useRef<HTMLDivElement>(null);
+  const scrollTriggerRef = useRef<ScrollTriggerType | null>(null);
+  const activeIdxRef = useRef(0);
+  const [activeIdx, setActiveIdx] = useState(0); // Default: 01 EXPLORE
+  const [isPinnedMode, setIsPinnedMode] = useState(false);
+
+  const animateReadout = useCallback(() => {
+    if (prefersReducedMotion() || !readoutRef.current) return;
+    const { gsap } = getGsap();
+    gsap.fromTo(
+      readoutRef.current,
+      { y: 8, opacity: 0.45 },
+      {
+        y: 0,
+        opacity: 1,
+        duration: TIMING.ui,
+        ease: EASE.smooth,
+        clearProps: "transform,opacity",
+      }
+    );
+  }, []);
 
   useEffect(() => {
     if (prefersReducedMotion() || !sectionRef.current) {
       return;
     }
 
-    const { gsap } = getGsap();
+    const { gsap, ScrollTrigger } = getGsap();
+    const mm = gsap.matchMedia();
+
     const ctx = gsap.context(() => {
-      gsap.fromTo(
-        "[data-journey-path]",
-        { strokeDashoffset: 1200 },
-        {
-          strokeDashoffset: 0,
-          duration: 1.2,
-          ease: EASE.out,
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top 75%",
-            once: true,
-          },
+      // Desktop (>= 1024px): Pin section and scrub through 01 -> 05
+      mm.add("(min-width: 1024px)", () => {
+        setIsPinnedMode(true);
+
+        if (activePathRef.current) {
+          gsap.set(activePathRef.current, { strokeDashoffset: 1200 });
         }
-      );
+
+        const st = ScrollTrigger.create({
+          trigger: sectionRef.current,
+          start: "top top",
+          end: "+=2200",
+          pin: true,
+          scrub: 0.4,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+          onUpdate: (self) => {
+            const p = self.progress;
+            const nextIdx = Math.min(
+              STAGES.length - 1,
+              Math.floor(p * STAGES.length)
+            );
+
+            if (activePathRef.current) {
+              activePathRef.current.style.strokeDashoffset = String(
+                1200 * (1 - p)
+              );
+            }
+            if (trackDotRef.current) {
+              trackDotRef.current.style.left = `${8 + p * 84}%`;
+            }
+            if (trackFillRef.current) {
+              trackFillRef.current.style.width = `${p * 100}%`;
+            }
+
+            if (nextIdx !== activeIdxRef.current) {
+              activeIdxRef.current = nextIdx;
+              setActiveIdx(nextIdx);
+              animateReadout();
+            }
+          },
+        });
+
+        scrollTriggerRef.current = st;
+
+        return () => {
+          scrollTriggerRef.current = null;
+          setIsPinnedMode(false);
+        };
+      });
+
+      // Mobile / Tablet (< 1024px): Non-trapping responsive path reveal
+      mm.add("(max-width: 1023px)", () => {
+        setIsPinnedMode(false);
+        scrollTriggerRef.current = null;
+
+        gsap.fromTo(
+          "[data-journey-path]",
+          { strokeDashoffset: 1200 },
+          {
+            strokeDashoffset: 0,
+            duration: 1.2,
+            ease: EASE.out,
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: "top 75%",
+              once: true,
+            },
+          }
+        );
+      });
     }, sectionRef);
 
-    return () => ctx.revert();
-  }, []);
+    const handleRefresh = () => ScrollTrigger.refresh();
+    window.addEventListener("load", handleRefresh);
+    if (typeof document !== "undefined" && document.fonts?.ready) {
+      document.fonts.ready.then(handleRefresh).catch(() => {});
+    }
+
+    return () => {
+      window.removeEventListener("load", handleRefresh);
+      scrollTriggerRef.current = null;
+      mm.revert();
+      ctx.revert();
+    };
+  }, [animateReadout]);
 
   const handleSelectStage = (idx: number) => {
-    setActiveIdx(idx);
-    if (!prefersReducedMotion() && readoutRef.current) {
-      const { gsap } = getGsap();
-      gsap.fromTo(
-        readoutRef.current,
-        { y: 10, opacity: 0.35 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: TIMING.ui,
-          ease: EASE.smooth,
-          clearProps: "transform,opacity",
-        }
-      );
+    const st = scrollTriggerRef.current;
+    if (st && isPinnedMode && !prefersReducedMotion()) {
+      const stageProgress =
+        idx === 0 ? 0.04 : (idx + 0.45) / STAGES.length;
+      const targetScroll = st.start + stageProgress * (st.end - st.start);
+      window.scrollTo({ top: targetScroll, behavior: "smooth" });
+      return;
     }
+
+    activeIdxRef.current = idx;
+    setActiveIdx(idx);
+    animateReadout();
   };
 
   const activeStage = STAGES[activeIdx];
@@ -134,7 +224,7 @@ export function BuilderJourney() {
       id="journey"
       ref={sectionRef}
       aria-labelledby="journey-heading"
-      className="relative overflow-hidden bg-ink py-20 text-paper sm:py-28"
+      className="relative overflow-hidden bg-ink py-16 text-paper sm:py-24 lg:flex lg:min-h-[100svh] lg:flex-col lg:justify-center lg:py-12"
     >
       {/* Cropped oversized background index for visual depth */}
       <div
@@ -165,9 +255,19 @@ export function BuilderJourney() {
               </h2>
             </EditorialReveal>
           </div>
-          <p className="font-hand text-2xl text-paper/75">
-            select a waypoint along the path →
-          </p>
+          <div className="flex items-center gap-4">
+            <span
+              aria-label={`Stage ${activeStage.num} of 05`}
+              className="border border-paper/20 px-2.5 py-1 font-mono text-[11px] tracking-[0.16em] text-pale-yellow"
+            >
+              {activeStage.num} / 05
+            </span>
+            <p className="font-hand text-2xl text-paper/75">
+              {isPinnedMode
+                ? "scroll or select a waypoint →"
+                : "select a waypoint along the path →"}
+            </p>
+          </div>
         </div>
 
         {/* Winding SVG Path + Interactive Waypoints */}
@@ -189,13 +289,20 @@ export function BuilderJourney() {
               strokeDasharray="6 6"
             />
             <path
+              ref={activePathRef}
               d="M 40 120 C 160 120, 190 30, 290 30 C 390 30, 410 135, 500 135 C 590 135, 620 35, 710 35 C 810 35, 840 115, 960 115"
               stroke="#FF4B1F"
-              strokeOpacity="0.55"
-              strokeWidth="2"
+              strokeOpacity="0.85"
+              strokeWidth="2.5"
               strokeDasharray="1200"
-              strokeDashoffset={1200 - ((activeIdx + 1) / STAGES.length) * 1200}
-              className="transition-all duration-500 ease-out"
+              strokeDashoffset={
+                isPinnedMode
+                  ? undefined
+                  : 1200 - ((activeIdx + 1) / STAGES.length) * 1200
+              }
+              className={
+                isPinnedMode ? "" : "transition-all duration-500 ease-out"
+              }
             />
           </svg>
 
@@ -262,10 +369,22 @@ export function BuilderJourney() {
         {/* Travelling Character Indicator Track (Desktop) */}
         <div
           aria-hidden="true"
-          className="relative mt-10 hidden h-2 w-full bg-paper/10 lg:block"
+          className="relative mt-8 hidden h-2 w-full bg-paper/10 lg:block"
         >
           <div
-            className="absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-signal transition-all duration-500 ease-out"
+            ref={trackFillRef}
+            className="h-full bg-signal/40"
+            style={{
+              width: isPinnedMode
+                ? undefined
+                : `${((activeIdx + 1) / STAGES.length) * 100}%`,
+            }}
+          />
+          <div
+            ref={trackDotRef}
+            className={`absolute top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-signal ring-4 ring-signal/25 ${
+              isPinnedMode ? "" : "transition-all duration-500 ease-out"
+            }`}
             style={{ left: `${activeStage.xPercent}%` }}
           />
         </div>
